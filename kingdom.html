@@ -3,110 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏰 Letter K Kingdom — Interactive Scene</title>
+    <title>KINGDOM | Arena</title>
     <link rel="stylesheet" href="kingdom.css">
 </head>
 <body>
-    <div id="scene">
-        <!-- 📊 Top-Left HUD Panels (Stacked Cleanly) -->
-        <div class="hud-container">
-            <div class="hud-box">
-                <div class="points">⭐ Kingdom Points: <span id="score">0</span>/7</div>
-                <div class="rank" id="rank">🥉 Bronze Squire — New Explorer</div>
+    <header>
+        <div class="title">♛ KINGDOM</div>
+        <div class="rank-badge" id="rankBadge">PAWN [0/3]</div>
+        <a href="index.html" class="exit-btn">EXIT</a>
+    </header>
+
+    <main class="arena">
+        <!-- TRIAL I: ROYAL CIPHER -->
+        <section class="chamber" id="chamber1">
+            <div>
+                <div class="chamber-head">
+                    <h2>I. Royal Cipher</h2>
+                    <span class="status" id="cipherStatus">6 TRIES</span>
+                </div>
+                <div class="cipher-history" id="cipherHistory"></div>
             </div>
 
-            <div class="hud-box">
-                💰 Treasure Found: <span id="treasureCount">0</span>/4
+            <div>
+                <div class="cipher-input" id="cipherInput">
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                </div>
+                <div class="rune-pad" id="runePad"></div>
+                <div class="action-row">
+                    <button id="cipherClear">CLEAR</button>
+                    <button id="cipherSubmit">SUBMIT</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRIAL II: RUNIC ECHO -->
+        <section class="chamber" id="chamber2">
+            <div class="chamber-head">
+                <h2>II. Runic Echo</h2>
+                <span class="status" id="echoStatus">STEP 0/6</span>
             </div>
 
-            <div class="hud-box">
-                🎯 Catch K: <span id="catchScore">0</span> | ⏱️ <span id="catchTime">10</span>s
-                <br>
-                <button class="hud-btn" id="startCatchGame">Start Catch K</button>
+            <div class="matrix-grid" id="matrixGrid">
+                <div class="cell" data-id="0"></div>
+                <div class="cell" data-id="1"></div>
+                <div class="cell" data-id="2"></div>
+                <div class="cell" data-id="3"></div>
+                <div class="cell" data-id="4"></div>
+                <div class="cell" data-id="5"></div>
+                <div class="cell" data-id="6"></div>
+                <div class="cell" data-id="7"></div>
+                <div class="cell" data-id="8"></div>
             </div>
 
-            <div class="hud-box">
-                ⚔️ Defend: <span id="lives">❤️❤️❤️</span> | ⏱️ <span id="surviveTime">30</span>s
-                <br>
-                <button class="hud-btn" id="startDefendGame">Protect Kingdom</button>
+            <button id="echoStart">START SEQUENCE</button>
+        </section>
+
+        <!-- TRIAL III: CROWN GAMBIT -->
+        <section class="chamber" id="chamber3">
+            <div class="chamber-head">
+                <h2>III. Crown Gambit</h2>
+                <span class="status" id="gambitStatus">YOUR TURN</span>
             </div>
-        </div>
 
-        <!-- 🎯 Catch the Golden K Target -->
-        <div class="golden-k-game" id="goldenK">K</div>
+            <div class="stones-box" id="stonesBox"></div>
 
-        <!-- 📦 Treasure Chests -->
-        <div class="treasure-chest" id="chest1" style="left: 22%;">📦</div>
-        <div class="coins" id="coins1" style="left: 22%;">💰✨</div>
-
-        <div class="treasure-chest" id="chest2" style="left: 31%;">📦</div>
-        <div class="coins" id="coins2" style="left: 31%;">💰✨</div>
-
-        <div class="treasure-chest" id="chest3" style="right: 31%;">📦</div>
-        <div class="coins" id="coins3" style="right: 31%;">💰✨</div>
-
-        <div class="treasure-chest" id="chest4" style="right: 22%;">📦</div>
-        <div class="coins" id="coins4" style="right: 22%;">💰✨</div>
-
-        <!-- ☁️ Clouds -->
-        <div class="cloud" id="cloud1" style="top: 70px;"></div>
-        <div class="cloud" id="cloud2" style="top: 150px; animation-delay: 8s;"></div>
-
-        <!-- 🌞 Sun & 🌙 Moon -->
-        <div class="sun" id="sun">🌞</div>
-        <div class="moon" id="moon">🌙</div>
-
-        <!-- ⭐ Stars -->
-        <div class="star" style="top:60px;left:120px;">⭐</div>
-        <div class="star" style="top:130px;left:300px;">⭐</div>
-        <div class="star" style="top:90px;right:220px;">⭐</div>
-        <div class="star" style="top:150px;right:400px;">⭐</div>
-        <div class="star" style="top:110px;left:500px;">⭐</div>
-
-        <!-- 🦅 Eagle -->
-        <div class="eagle" id="eagle">🦅</div>
-
-        <!-- 🏰 Castle -->
-        <div class="castle">
-            <div class="flagpole"></div>
-            <div class="flag" id="flag"></div>
-            <div class="tower left"></div>
-            <div class="tower right"></div>
-            <div class="castle-wall">
-                <div class="door"></div>
-                <div class="window" style="top:30px;left:70px;"></div>
-                <div class="window" style="top:30px;right:70px;"></div>
+            <div>
+                <div class="gambit-btns">
+                    <button class="take-btn" data-take="1">-1</button>
+                    <button class="take-btn" data-take="2">-2</button>
+                    <button class="take-btn" data-take="3">-3</button>
+                </div>
+                <button id="gambitReset" style="margin-top:8px;">RESET</button>
             </div>
-        </div>
-
-        <!-- 🅺 Giant Letter K -->
-        <div class="giantK" id="giantK">K</div>
-
-        <!-- 🛡️ Knight -->
-        <div class="knight" id="knight">🛡️</div>
-
-        <!-- 🐴 Horse -->
-        <div class="horse" id="horse">🐴</div>
-
-        <!-- 🌿 Grass -->
-        <div class="grass" id="grass"></div>
-
-        <!-- 📱 Bottom Controls (Keyboard + Mobile Touch) -->
-        <div class="controls-bar">
-            <button class="ctrl-btn" id="btnK">✨ Sparkle (K)</button>
-            <button class="ctrl-btn" id="btnHorse">🐴 Gallop (Space)</button>
-            <button class="ctrl-btn" id="btnEagle">🦅 Fly Fast (E)</button>
-            <a href="index.html" class="ctrl-btn home">🏠 Home</a>
-        </div>
-
-        <!-- 💬 Hidden Tooltips -->
-        <div class="tooltip" id="ttKnight">👆 Click me to wave!</div>
-        <div class="tooltip" id="ttK">⌨️ Press K or click to sparkle!</div>
-        <div class="tooltip" id="ttSun">👆 Click to change day/night!</div>
-        <div class="tooltip" id="ttGrass">👆 Click to grow flowers!</div>
-        <div class="tooltip" id="ttCloud">👆 Click to zoom!</div>
-        <div class="tooltip" id="ttFlag">👆 Click to change colour!</div>
-    </div>
+        </section>
+    </main>
 
     <script src="main.js"></script>
 </body>
