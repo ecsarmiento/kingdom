@@ -251,16 +251,6 @@ body {
 .grass {
     width: 100%;
     height: 100px;
-    background: linear-gradient(180deg,
-
-                                /* ==========================================
-   LETTER K KINGDOM — Scene Styles (Part 2)
-   ========================================== */
-
-/* ========== GRASS & FLOWERS ========== */
-.grass {
-    width: 100%;
-    height: 100px;
     background: linear-gradient(180deg, #32CD32, #228B22);
     position: absolute;
     bottom: 0;
@@ -412,4 +402,3 @@ body {
     .sun, .moon { font-size: 60px; }
     .score-panel, .game-panel { font-size: 13px; padding: 10px 12px; }
 }
-
