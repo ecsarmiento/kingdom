@@ -1,115 +1,39 @@
+/* ==========================================
+   LETTER K KINGDOM — Global Styles
+   ========================================== */
 :root {
-    --bg: #0d0f14;
-    --card: #161a23;
-    --gold: #d4af37;
-    --gold-dim: #8a7020;
-    --text: #e2e8f0;
-    --muted: #8b949e;
-    --border: #2a303c;
+    --white: #FFFFFF;
+    --yellow: #FFD700;
+    --gold: #F0C808;
+    --brown: #8B4513;
+    --dark-brown: #5D2E0C;
+    --light-brown: #D2B48C;
+    --soft-yellow: #FFF8CC;
+    --grass: #228B22;
+    --sky-day: #87CEEB;
+    --sky-night: #191970;
+    --shadow: rgba(0, 0, 0, 0.15);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-brown);
+    background: var(--white);
 }
 
-.wrapper {
-    max-width: 780px;
-    width: 100%;
-    text-align: center;
-}
-
-.crown { font-size: 48px; margin-bottom: 10px; }
-
-h1 {
-    font-size: 46px;
-    letter-spacing: 8px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.tagline {
-    color: var(--muted);
-    letter-spacing: 3px;
-    font-size: 13px;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-}
-
-.trials {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.trial-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 24px 18px;
-    border-radius: 8px;
-    transition: border-color 0.2s;
-}
-
-.trial-card:hover { border-color: var(--gold); }
-
-.trial-num {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.trial-card h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-}
-
-.trial-card p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.enter-btn {
-    display: inline-block;
-    background: transparent;
-    color: var(--gold);
-    border: 2px solid var(--gold);
-    padding: 14px 42px;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 4px;
+a {
     text-decoration: none;
-    text-transform: uppercase;
-    border-radius: 4px;
-    transition: all 0.25s ease;
+    color: inherit;
 }
 
-.enter-btn:hover {
-    background: var(--gold);
-    color: var(--bg);
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
-
-.footer-link {
-    margin-top: 35px;
-    font-size: 12px;
-}
-
-.footer-link a {
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 1px;
-}
-
-.footer-link a:hover { color: var(--gold); }
