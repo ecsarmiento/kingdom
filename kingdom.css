@@ -1,0 +1,416 @@
+/* ========== COLOUR VARIABLES ========== */
+:root {
+    --white: #FFFFFF;
+    --yellow: #FFD700;
+    --brown: #8B4513;
+    --dark-brown: #5D2E0C;
+    --grass: #228B22;
+    --sky-day: #87CEEB;
+    --sky-night: #191970;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#scene {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--sky-day);
+    position: relative;
+    transition: background 1.5s ease;
+}
+
+/* ========== HUD PANELS (NO OVERLAP) ========== */
+.hud-container {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+    max-width: 270px;
+}
+
+.hud-box {
+    background: rgba(139, 69, 19, 0.9);
+    color: var(--white);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--yellow);
+    font-size: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+.hud-box .points {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.hud-box .rank {
+    font-size: 14px;
+    margin-top: 4px;
+    color: var(--yellow);
+}
+
+.hud-btn {
+    margin-top: 6px;
+    padding: 6px 12px;
+    background: var(--yellow);
+    color: var(--dark-brown);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.hud-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.hud-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========== CLOUDS ========== */
+.cloud {
+    width: 120px;
+    height: 50px;
+    background: var(--white);
+    border-radius: 50px;
+    position: absolute;
+    animation: float 25s linear infinite;
+    cursor: pointer;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.cloud::before { top: -30px; left: 15px; }
+.cloud::after { top: -20px; right: 15px; }
+
+@keyframes float {
+    0% { transform: translateX(-150px); }
+    100% { transform: translateX(calc(100vw + 200px)); }
+}
+
+.cloud.fast {
+    animation: zoomCloud 3s ease-in-out forwards;
+}
+
+@keyframes zoomCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* ========== CASTLE ========== */
+.castle {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.castle-wall {
+    width: 320px;
+    height: 180px;
+    background: var(--brown);
+    border-top: 20px solid var(--dark-brown);
+    position: relative;
+}
+
+.tower {
+    width: 70px;
+    height: 120px;
+    background: var(--brown);
+    position: absolute;
+    bottom: 180px;
+}
+
+.tower.left { left: 0; }
+.tower.right { right: 0; }
+
+.window {
+    width: 25px;
+    height: 35px;
+    background: var(--white);
+    position: absolute;
+}
+
+.door {
+    width: 60px;
+    height: 90px;
+    background: var(--dark-brown);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 30px 30px 0 0;
+}
+
+/* ========== FLAG ========== */
+.flagpole {
+    width: 4px;
+    height: 110px;
+    background: var(--dark-brown);
+    position: absolute;
+    top: -110px;
+    left: 50%;
+}
+
+.flag {
+    width: 55px;
+    height: 35px;
+    background: var(--yellow);
+    position: absolute;
+    top: -105px;
+    left: 50%;
+    animation: wave 1s ease-in-out infinite;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+@keyframes wave {
+    0%, 100% { transform: skewY(0deg); }
+    50% { transform: skewY(6deg); }
+}
+
+/* ========== GIANT LETTER K ========== */
+.giantK {
+    font-size: 130px;
+    font-weight: bold;
+    color: var(--yellow);
+    text-shadow: 0 0 15px var(--yellow);
+    position: absolute;
+    bottom: 260px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    cursor: pointer;
+}
+
+.sparkle {
+    animation: sparkle 0.6s ease;
+}
+
+@keyframes sparkle {
+    0% { text-shadow: 0 0 15px var(--yellow); }
+    50% { text-shadow: 0 0 45px var(--yellow), 0 0 70px var(--white); transform: translateX(-50%) scale(1.15); }
+    100% { text-shadow: 0 0 15px var(--yellow); transform: translateX(-50%) scale(1); }
+}
+
+/* ========== KNIGHT, HORSE, EAGLE ========== */
+.knight {
+    font-size: 65px;
+    position: absolute;
+    bottom: 100px;
+    left: 14%;
+    cursor: pointer;
+    z-index: 25;
+}
+
+.wave {
+    animation: knightWave 0.7s ease;
+}
+
+@keyframes knightWave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(22deg); }
+}
+
+.horse {
+    font-size: 58px;
+    position: absolute;
+    bottom: 100px;
+    left: -80px;
+    transition: left 2.5s ease-in-out;
+    z-index: 25;
+}
+
+.eagle {
+    font-size: 48px;
+    position: absolute;
+    top: 80px;
+    left: -70px;
+    transition: top 0.5s ease;
+    z-index: 20;
+}
+
+/* ========== TREASURE CHESTS & GOLDEN K GAME ========== */
+.treasure-chest, .coins {
+    position: absolute;
+    z-index: 20;
+}
+
+.treasure-chest {
+    font-size: 45px;
+    bottom: 105px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.treasure-chest:hover {
+    transform: scale(1.15);
+}
+
+.coins {
+    font-size: 28px;
+    bottom: 145px;
+    display: none;
+    pointer-events: none;
+}
+
+.golden-k-game {
+    font-size: 65px;
+    color: var(--yellow);
+    font-weight: bold;
+    position: absolute;
+    cursor: pointer;
+    display: none;
+    text-shadow: 0 0 15px var(--yellow), 2px 2px 4px #000;
+    z-index: 90;
+}
+
+/* ========== SUN, MOON & STARS ========== */
+.sun, .moon {
+    font-size: 75px;
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 30;
+}
+
+.moon {
+    display: none;
+}
+
+.sun:hover, .moon:hover {
+    transform: scale(1.1);
+}
+
+.star {
+    color: var(--white);
+    font-size: 24px;
+    position: absolute;
+    display: none;
+    animation: twinkle 1s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* ========== GRASS & FLOWERS ========== */
+.grass {
+    width: 100%;
+    height: 100px;
+    background: var(--grass);
+    position: absolute;
+    bottom: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.flower {
+    font-size: 32px;
+    position: absolute;
+    bottom: 100px;
+    animation: popUp 0.4s ease;
+    pointer-events: none;
+    z-index: 18;
+}
+
+@keyframes popUp {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== MOBILE / BOTTOM CONTROLS ========== */
+.controls-bar {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    z-index: 120;
+    width: 95%;
+}
+
+.ctrl-btn {
+    background: var(--yellow);
+    color: var(--dark-brown);
+    border: 2px solid var(--dark-brown);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.ctrl-btn:active {
+    transform: scale(0.95);
+}
+
+.ctrl-btn.home {
+    background: var(--white);
+}
+
+/* ========== HELP TOOLTIPS ========== */
+.tooltip {
+    position: absolute;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 200;
+    white-space: nowrap;
+    display: none;
+}
+
+/* ========== RESPONSIVE SMALL SCREENS ========== */
+@media (max-width: 650px) {
+    .castle {
+        transform: translateX(-50%) scale(0.7);
+        transform-origin: bottom center;
+    }
+    .giantK {
+        font-size: 85px;
+        bottom: 215px;
+    }
+    .hud-box {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+    .ctrl-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
