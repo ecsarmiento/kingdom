@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🅺 Letter K Kingdom | EdsCodeHub</title>
+    <style>
+        /* ========== COLOUR VARIABLES ========== */
+        :root {
+            --white: #FFFFFF;
+            --yellow: #FFD700;
+            --brown: #8B4513;
+            --light-brown: #D2B48C;
+            --dark-brown: #5D2E0C;
+            --soft-yellow: #FFF8CC;
+        }
+
+        /* ========== GLOBAL BODY ========== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--white);
+            color: var(--dark-brown);
+            line-height: 1.7;
+        }
+
+        /* ========== BANNER ========== */
+        .banner {
+            background: linear-gradient(180deg, var(--brown), var(--dark-brown));
+            color: var(--white);
+            text-align: center;
+            padding: 35px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .banner h1 {
+            color: var(--yellow);
+            font-size: 42px;
+            margin: 0;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .container h2 {
+            color: var(--brown);
+            border-left: 6px solid var(--yellow);
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        /* ========== COLOUR PALETTE BOXES ========== */
+        .colour-box {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            margin: 8px;
+            border: 3px solid var(--dark-brown);
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .white { background: var(--white); }
+        .yellow { background: var(--yellow); }
+        .brown { background: var(--brown); }
+
+        /* ========== INFO CARDS ========== */
+        .safety, .play, .learning {
+            padding: 22px;
+            border-radius: 14px;
+            margin: 25px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .safety {
+            background-color: #fff3cd;
+            border: 3px solid var(--yellow);
+        }
+
+        .play {
+            background-color: #e6f7ff;
+            border: 3px solid #40a9ff;
+        }
+
+        .learning {
+            background-color: #e6ffe6;
+            border: 3px solid #52c41a;
+        }
+
+        /* ========== TABLE / RANKING ========== */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 25px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--brown), var(--dark-brown));
+            color: var(--white);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--soft-yellow);
+        }
+
+        tr:nth-child(odd) {
+            background-color: var(--white);
+        }
+
+        /* ========== LISTS ========== */
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>🏰 LETTER K KINGDOM</h1>
+        <p>Where brown stone castles, golden glowing K, and soft white clouds come to life!</p>
+    </div>
+
+    <div class="container">
+        <h2>🎨 Official Colour Theme</h2>
+        <div>
+            <span class="colour-box white"></span> White — Clouds, windows, petals<br>
+            <span class="colour-box yellow"></span> Yellow — Glowing K, sun, sparkles, flags<br>
+            <span class="colour-box brown"></span> Brown — Castle stone, trees, horse, soil
+        </div>
+
+        <div class="safety">
+            <h2>🔒 Safety & Security Rules</h2>
+            <ul>
+                <li>Never type your real name, school, address, phone, or password into your code!</li>
+                <li>Only save your creative drawings, animations, and game ideas.</li>
+                <li>Do not download unknown files from other people.</li>
+                <li>Always ask a teacher or grown‑up for help if something strange pops up!</li>
+                <li>Respect other people’s work — get ideas, but always make your own unique kingdom!</li>
+            </ul>
+        </div>
+
+        <div class="play">
+            <h2>🎮 How To Play & Interact</h2>
+            <p><strong>🖱️ Mouse Clicks:</strong></p>
+            <ul>
+                <li>Click the knight → The knight waves!</li>
+                <li>Click the sun → Kingdom turns bright daytime!</li>
+                <li>Click the moon → Kingdom becomes dark night with twinkling stars!</li>
+                <li>Click the grass → A new flower grows in the royal garden!</li>
+            </ul>
+            <p><strong>⌨️ Keyboard Keys:</strong></p>
+            <ul>
+                <li>Press <strong>K</strong> → Giant golden letter K sparkles!</li>
+                <li>Press <strong>Spacebar</strong> → The horse gallops!</li>
+                <li>Press <strong>E</strong> → The eagle flies faster!</li>
+            </ul>
+            <p><strong>🌬️ Automatic:</strong> The castle flag waves gently in the wind!</p>
+        </div>
+
+        <div class="learning">
+            <h2>📚 Learning Values & Skills</h2>
+            <p><strong>💻 Coding Skills:</strong></p>
+            <ul>
+                <li>Mouse click events</li>
+                <li>Keyboard key events</li>
+                <li>Loops and automatic animation</li>
+                <li>Scene changing (day / night)</li>
+                <li>Creating new objects (growing flowers)</li>
+                <li>Controlling movement and speed</li>
+                <li>Scoring and ranking variables</li>
+            </ul>
+            <p><strong>💛 Moral & Creative Values:</strong></p>
+            <ul>
+                <li>Creativity — design your own unique kingdom!</li>
+                <li>Patience — build each feature step by step!</li>
+                <li>Perseverance — keep trying even when your code does not work!</li>
+                <li>Respect — online safety and respecting other creators!</li>
+                <li>Exploration — discover new interactive ideas!</li>
+            </ul>
+        </div>
+
+        <h2>🏆 Kingdom Ranking System</h2>
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Title</th>
+                <th>Points</th>
+                <th>Unlocked Features</th>
+            </tr>
+            <tr>
+                <td>🥉 Bronze Squire</td>
+                <td>New Explorer</td>
+                <td>0 – 2</td>
+                <td>Knight waves & Letter K sparkles</td>
+            </tr>
+            <tr>
+                <td>🥈 Silver Guard</td>
+                <td>Royal Helper</td>
+                <td>3 – 4</td>
+                <td>All Bronze + Day & Night + Waving flag</td>
+            </tr>
+            <tr>
+                <td>🥇 Gold Knight</td>
+                <td>Kingdom Protector</td>
+                <td>5 – 6</td>
+                <td>All Silver + Galloping horse + Flower garden</td>
+            </tr>
+            <tr>
+                <td>👑 Royal King / Queen</td>
+                <td>Master Builder</td>
+                <td>7</td>
+                <td>EVERYTHING fully unlocked including the fast flying eagle!</td>
+            </tr>
+        </table>
+
+        <h3>⭐ Point Values</h3>
+        <ul>
+            <li>Knight waves on click = 1 point</li>
+            <li>Letter K sparkles (K key) = 1 point</li>
+            <li>Day & Night switch = 1 point</li>
+            <li>Waving castle flag = 1 point</li>
+            <li>Horse gallops (Spacebar) = 1 point</li>
+            <li>Growing flower garden = 1 point</li>
+            <li>Speedy flying eagle (E key) = 1 point</li>
+        </ul>
+    </div>
+</body>
+</html>
