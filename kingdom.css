@@ -1,224 +1,254 @@
-:root {
-    --bg: #0d0f14;
-    --card: #161a23;
-    --panel: #1e2330;
-    --gold: #d4af37;
-    --text: #e2e8f0;
-    --muted: #8b949e;
-    --border: #2a303c;
-    --danger: #e53e3e;
-    --success: #38a169;
+/* ==========================================
+   LETTER K KINGDOM — Scene Styles
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-header {
-    width: 100%;
-    max-width: 960px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 18px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 20px;
+#scene {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 100%);
+    position: relative;
+    transition: background 1.5s ease-in-out;
+    cursor: default;
 }
 
-.title {
-    font-weight: bold;
-    letter-spacing: 4px;
-    color: var(--gold);
+/* ========== SCORE & RANK PANEL ========== */
+.score-panel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg, rgba(93, 46, 12, 0.9), rgba(139, 69, 19, 0.9));
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 3px solid #FFD700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+    min-width: 200px;
+}
+.score-panel .points {
     font-size: 18px;
-}
-
-.rank-badge {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: var(--gold);
     font-weight: bold;
 }
-
-.exit-btn {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 4px;
-}
-
-.exit-btn:hover { border-color: var(--gold); color: var(--gold); }
-
-.arena {
-    width: 100%;
-    max-width: 960px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-}
-
-.chamber {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 390px;
-}
-
-.chamber.solved { border-color: var(--success); }
-
-.chamber-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-    margin-bottom: 14px;
-}
-
-.chamber-head h2 {
+.score-panel .rank {
     font-size: 15px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
+    margin-top: 6px;
+    color: #FFD700;
 }
 
-.status { font-size: 12px; color: var(--muted); }
-
-/* ========== TRIAL 1: CIPHER ========== */
-.cipher-history {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 165px;
-    margin-bottom: 12px;
-}
-
-.cipher-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--panel);
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 16px;
-    letter-spacing: 4px;
-}
-
-.cipher-clues { font-size: 12px; letter-spacing: 2px; }
-
-.cipher-input {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 12px;
-}
-
-.slot {
-    width: 42px;
-    height: 42px;
-    background: var(--panel);
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-}
-
-.rune-pad {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-    margin-bottom: 10px;
-}
-
-/* ========== TRIAL 2: MEMORY MATRIX ========== */
-.matrix-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 220px;
-    margin: 15px auto;
-}
-
-.cell {
-    width: 64px;
-    height: 64px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+/* ========== CLOUDS ========== */
+.cloud {
+    width: 140px;
+    height: 55px;
+    background: #FFFFFF;
+    border-radius: 60px;
+    position: absolute;
+    animation: floatCloud 30s linear infinite;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
-
-.cell.lit {
-    background: var(--gold);
-    box-shadow: 0 0 18px var(--gold);
-}
-
-.cell.wrong { background: var(--danger); }
-
-/* ========== TRIAL 3: CROWN GAMBIT ========== */
-.stones-box {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 20px 0;
-    min-height: 110px;
-    align-items: center;
-}
-
-.stone {
-    width: 26px;
-    height: 26px;
-    background: radial-gradient(circle at 30% 30%, var(--gold), #6b5310);
+.cloud::before, .cloud::after {
+    content: '';
+    background: #FFFFFF;
     border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    position: absolute;
+}
+.cloud::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+.cloud::after { width: 50px; height: 50px; top: -25px; right: 20px; }
+@keyframes floatCloud {
+    0% { transform: translateX(-200px); }
+    100% { transform: translateX(calc(100vw + 200px)); }
+}
+.cloud:hover { transform: scale(1.1); }
+.cloud.zooming { animation: zoomCloud 4s ease-in-out forwards; }
+@keyframes zoomCloud {
+    0% { transform: translateX(0) scale(1.1); }
+    100% { transform: translateX(calc(100vw + 300px)) scale(1.2); }
 }
 
-.gambit-btns {
-    display: flex;
-    gap: 8px;
+/* ========== CASTLE ========== */
+.castle {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
 }
-
-/* ========== SHARED BUTTONS ========== */
-button {
-    background: var(--panel);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 9px 12px;
+.castle-body {
+    width: 340px;
+    height: 190px;
+    background: linear-gradient(180deg, #A0522D, #8B4513);
+    border-top: 15px solid #5D2E0C;
+    position: relative;
     border-radius: 4px;
-    font-weight: bold;
+}
+.tower {
+    width: 75px;
+    height: 130px;
+    background: linear-gradient(180deg, #A0522D, #8B4513);
+    position: absolute;
+    bottom: 190px;
+    border-radius: 4px 4px 0 0;
+}
+.tower.left { left: -10px; }
+.tower.right { right: -10px; }
+.window {
+    width: 28px;
+    height: 38px;
+    background: linear-gradient(180deg, #FFFFE0, #FFFFFF);
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    box-shadow: inset 0 0 8px rgba(255, 255, 200, 0.6);
+}
+.door {
+    width: 65px;
+    height: 95px;
+    background: linear-gradient(180deg, #5D2E0C, #3A1D08);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 35px 35px 0 0;
+    border: 3px solid #8B4513;
+}
+.door-knob {
+    width: 10px;
+    height: 10px;
+    background: #FFD700;
+    border-radius: 50%;
+    position: absolute;
+    top: 45px;
+    right: 12px;
+    box-shadow: 0 0 5px #FFD700;
+}
+
+/* ========== FLAG ========== */
+.flagpole {
+    width: 5px;
+    height: 120px;
+    background: linear-gradient(90deg, #5D2E0C, #8B4513, #5D2E0C);
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    border-radius: 3px;
+}
+.flag {
+    width: 65px;
+    height: 42px;
+    background: #FFD700;
+    position: absolute;
+    top: -110px;
+    left: 50%;
+    transform-origin: left center;
+    animation: waveFlag 1.2s ease-in-out infinite;
     cursor: pointer;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: 0.15s;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    transition: background 0.4s ease;
+}
+@keyframes waveFlag {
+    0%, 100% { transform: skewY(0deg); }
+    25% { transform: skewY(4deg); }
+    75% { transform: skewY(-4deg); }
+}
+.flag:hover { filter: brightness(1.1); }
+
+/* ========== GIANT LETTER K ========== */
+.giant-k {
+    font-size: 150px;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 0 0 20px #FFD700, 0 0 40px rgba(255, 215, 0, 0.4);
+    position: absolute;
+    bottom: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    user-select: none;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+.giant-k.sparkle { animation: sparkleK 0.8s ease; }
+@keyframes sparkleK {
+    0% { text-shadow: 0 0 20px #FFD700; transform: translateX(-50%) scale(1); }
+    50% { text-shadow: 0 0 50px #FFD700, 0 0 90px #FFFFFF; transform: translateX(-50%) scale(1.15); }
+    100% { text-shadow: 0 0 20px #FFD700; transform: translateX(-50%) scale(1); }
+}
+
+/* ========== KNIGHT ========== */
+.knight {
+    font-size: 75px;
+    position: absolute;
+    bottom: 100px;
+    left: 12%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(3px 3px 4px rgba(0,0,0,0.2));
+    z-index: 20;
+}
+.knight:hover { transform: scale(1.1); }
+.knight.waving { animation: knightWave 0.8s ease; }
+@keyframes knightWave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-5deg); }
+}
+
+/* ========== HORSE ========== */
+.horse {
+    font-size: 65px;
+    position: absolute;
+    bottom: 100px;
+    left: -100px;
+    transition: left 3s ease-in-out;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 15;
+}
+.horse.galloping { animation: horseBounce 0.3s ease-in-out infinite; }
+@keyframes horseBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ========== EAGLE ========== */
+.eagle {
+    font-size: 55px;
+    position: absolute;
+    top: 90px;
+    left: -80px;
+    z-index: 8;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.15));
+}
+
+/* ========== SUN & MOON ========== */
+.sun, .moon {
+    font-size: 85px;
+    position: absolute;
+    top: 25px;
+    right: 60px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    filter: drop-shadow(0 0 15px rgba(255, 200, 0, 0.3));
+    z-index: 50;
+}
+.sun:hover, .moon:hover { transform: scale(1.15) rotate(10deg); }
+.moon {
+    right: 160px;
+    display: none;
+    filter: drop-shadow(0 0 15px rgba(200, 200, 255, 0.4));
+}
+
+/* ========== GRASS & FLOWERS ========== */
+.grass {
     width: 100%;
-}
-
-button:hover:not(:disabled) {
-    border-color: var(--gold);
-    color: var(--gold);
-}
-
-button:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.action-row { display: flex; gap: 8px; }
+    height: 100px;
+    background: linear-gradient(180deg,
