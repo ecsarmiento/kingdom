@@ -154,4 +154,128 @@ function update() {
             item.classList.add('collected');
             
             if (item.dataset.type === '🪙') {
-                coinsCollected
+                coinsCollected++;
+                score += 10;
+            } else if (item.dataset.type === '💎') {
+                gemsCollected++;
+                score += 50;
+            }
+            
+            // Update display
+            document.getElementById('coinCount').textContent = coinsCollected;
+            document.getElementById('gemCount').textContent = `${gemsCollected}/${totalGems}`;
+            document.getElementById('score').textContent = score;
+            
+            // Remove item after animation
+            setTimeout(() => {
+                item.remove();
+                collectibles.splice(index, 1);
+            }, 400);
+        }
+        
+        // Remove items that went off-screen
+        if (parseFloat(item.style.right) > window.innerWidth + 100) {
+            item.remove();
+            collectibles.splice(index, 1);
+        }
+    });
+}
+
+// ========== 🏆 LEADERBOARD ==========
+function getLeaderboard() {
+    const data = localStorage.getItem('kingdomLeaderboard');
+    return data ? JSON.parse(data) : [];
+}
+
+function saveToLeaderboard(name, finalScore) {
+    let leaderboard = getLeaderboard();
+    leaderboard.push({ name: name.trim(), score: finalScore });
+    // Sort by score (highest first)
+    leaderboard.sort((a, b) => b.score - a.score);
+    // Keep only top 10
+    leaderboard = leaderboard.slice(0, 10);
+    localStorage.setItem('kingdomLeaderboard', JSON.stringify(leaderboard));
+    renderLeaderboard();
+}
+
+function renderLeaderboard() {
+    const leaderboard = getLeaderboard();
+    if (leaderboard.length === 0) {
+        leaderboardEl.innerHTML = '<div style="text-align:center; opacity:0.7; padding:10px;">Play to see scores!</div>';
+        return;
+    }
+    
+    leaderboardEl.innerHTML = leaderboard.map((entry, index) => {
+        let rankClass = '';
+        let medal = '';
+        if (index === 0) { rankClass = 'rank-gold'; medal = '🥇'; }
+        else if (index === 1) { rankClass = 'rank-silver'; medal = '🥈'; }
+        else if (index === 2) { rankClass = 'rank-bronze'; medal = '🥉'; }
+        else { medal = `${index + 1}.`; }
+        
+        return `<div class="leader-entry">
+            <span class="${rankClass}">${medal}</span>
+            <strong>${entry.name}</strong> — ${entry.score} pts
+        </div>`;
+    }).join('');
+}
+
+// Show save score popup
+function showSaveScorePopup() {
+    gameActive = false;
+    clearInterval(gameLoop);
+    clearInterval(spawnTimer);
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('playerNameInput').value = playerName;
+    saveScorePopup.style.display = 'block';
+}
+
+// Save score to leaderboard
+function saveScore() {
+    const nameInput = document.getElementById('playerNameInput');
+    const name = nameInput.value.trim() || 'Mystery Dragon';
+    playerName = name;
+    localStorage.setItem('kingdomPlayerName', playerName);
+    saveToLeaderboard(name, score);
+    closePopup();
+    resetGame();
+}
+
+function closePopup() {
+    saveScorePopup.style.display = 'none';
+}
+
+function resetGame() {
+    score = 0;
+    coinsCollected = 0;
+    gemsCollected = 0;
+    gameActive = true;
+    collectibles.forEach(item => item.remove());
+    collectibles = [];
+    document.getElementById('coinCount').textContent = '0';
+    document.getElementById('gemCount').textContent = `0/${totalGems}`;
+    document.getElementById('score').textContent = '0';
+    startGame();
+}
+
+// End game manually (optional — press E key)
+document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'e' && gameActive) {
+        showSaveScorePopup();
+    }
+});
+
+// ========== 🚀 START THE GAME ==========
+function startGame() {
+    renderLeaderboard();
+    // Spawn collectibles every 1.2–2.5 seconds
+    spawnTimer = setInterval(spawnCollectible, 1200 + Math.random() * 1300);
+    // Game loop runs ~60fps
+    gameLoop = setInterval(update, 1000 / 60);
+}
+
+// Start everything when page loads
+window.addEventListener('load', () => {
+    startGame();
+    console.log('🐉 KINGDOM DRAGON JUMP Loaded! Jump with Click or Spacebar! 🎮');
+});
