@@ -1,16 +1,15 @@
 // ==========================================
-// 🐉 KINGDOM DRAGON JUMP — UPGRADED SCRIPT
+// 🐉 KINGDOM DRAGON JUMP — COMPLETE SCRIPT
 // ==========================================
 
 // ========== GAME & DATABASE SETTINGS ==========
 const GRAVITY = 0.6;
 const JUMP_FORCE = 14;
-const GROUND_PERCENT = 12;
+const GROUND_HEIGHT = 80; // Matches .ground { height: 80px; } in index.html
 const BASE_SPEED = 4;
 const MAX_SPEED = 10;
 
-// Change '/kingdom_scores.json' if using a different Firebase project
-const FIREBASE_URL = 'https://firebasedatabase.app';
+const FIREBASE_URL = 'https://kingdom-dragon-jump-default-rtdb.asia-southeast1.firebasedatabase.app/kingdom_scores.json';
 
 // ========== ELEMENTS ==========
 const game = document.getElementById('game');
@@ -162,9 +161,9 @@ function spawnCollectible() {
     item.dataset.type = type;
 
     if (type === '🔥') {
-        item.style.bottom = `${GROUND_PERCENT}vh`;
+        item.style.bottom = `${GROUND_HEIGHT}px`;
     } else {
-        item.style.bottom = `${20 + Math.random() * 30}%`;
+        item.style.bottom = `${GROUND_HEIGHT + 50 + Math.random() * 130}px`;
     }
 
     game.appendChild(item);
@@ -187,10 +186,8 @@ function checkCollision(item) {
 function update() {
     if (!gameActive) return;
 
-    // Progressive speed increases with score up to MAX_SPEED
     currentSpeed = Math.min(MAX_SPEED, BASE_SPEED + (score * 0.008));
 
-    // Dragon Physics
     dragonJumpHeight += dragonVelocity;
     dragonVelocity -= GRAVITY;
 
@@ -201,16 +198,14 @@ function update() {
         dragon.classList.remove('jumping');
     }
 
-    dragon.style.bottom = `calc(${GROUND_PERCENT}vh + ${dragonJumpHeight}px)`;
+    dragon.style.bottom = `${GROUND_HEIGHT + dragonJumpHeight}px`;
 
-    // Update Shadow
     const maxJumpHeight = 160;
     const shadowScale = isJumping ? Math.max(0.3, 1 - (dragonJumpHeight / maxJumpHeight) * 0.6) : 1;
     const shadowOpacity = isJumping ? Math.max(0.2, 0.6 - (dragonJumpHeight / maxJumpHeight) * 0.4) : 0.6;
     dragonShadow.style.transform = `scaleX(${shadowScale})`;
     dragonShadow.style.opacity = shadowOpacity;
 
-    // Move & Check Collectibles
     for (let i = collectibles.length - 1; i >= 0; i--) {
         const item = collectibles[i];
         let rightPos = parseFloat(item.style.right) || -50;
@@ -276,7 +271,6 @@ async function fetchLeaderboard() {
         localStorage.setItem('kingdomLeaderboard', JSON.stringify(scoresArray));
         renderLeaderboard(scoresArray);
     } catch (err) {
-        // Fallback to local cache if offline
         const cached = JSON.parse(localStorage.getItem('kingdomLeaderboard') || '[]');
         renderLeaderboard(cached);
     }
@@ -326,11 +320,7 @@ function renderLeaderboard(leaderboard) {
 // Prevent HTML injection from player names
 function escapeHTML(str) {
     return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
 }
 
@@ -403,4 +393,3 @@ window.addEventListener('load', () => {
     fetchLeaderboard();
     startLoops();
 });
-
