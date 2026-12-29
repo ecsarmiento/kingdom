@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐉 KINGDOM DRAGON JUMP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', cursive, sans-serif; }
+        body { overflow: hidden; }
+
+        /* ========== MAIN SCENE ========== */
+        #game {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 60%, #90EE90 100%);
+            transition: background 2s ease;
+        }
+
+        /* ☀️ Sun & Moon */
+        .sun { font-size: 70px; position: absolute; top: 20px; right: 40px; cursor: pointer; z-index: 100; }
+        .moon { font-size: 55px; position: absolute; top: 30px; right: 140px; cursor: pointer; z-index: 100; display: none; }
+        .star { position: absolute; color: white; font-size: 18px; display: none; animation: twinkle 1.5s infinite; }
+        @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        /* ☁️ Clouds */
+        .cloud { position: absolute; font-size: 70px; animation: floatCloud 30s linear infinite; z-index: 2; }
+        @keyframes floatCloud {
+            0% { transform: translateX(-150px); }
+            100% { transform: translateX(calc(100vw + 150px)); }
+        }
+
+        /* 🏔️ Mountains */
+        .mountains {
+            position: absolute; bottom: 80px; width: 100%; height: 180px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath fill='%236B8E6B' d='M0,200 L150,80 L300,160 L450,40 L600,130 L750,60 L900,140 L1050,50 L1200,120 L1200,200 Z'/%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover; opacity: 0.7; z-index: 1;
+        }
+
+        /* 🌲 Trees */
+        .tree { position: absolute; font-size: 45px; bottom: 80px; z-index: 2; }
+
+        /* 🌿 Ground */
+        .ground {
+            position: absolute; bottom: 0; width: 100%; height: 80px;
+            background: linear-gradient(180deg, #32CD32, #228B22); z-index: 5;
+        }
+
+        /* 🐉 THE DRAGON */
+        .dragon {
+            position: absolute; bottom: 80px; left: 15%; font-size: 80px; z-index: 10;
+            transition: bottom 0.25s ease-out; cursor: pointer;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
+        }
+        .dragon.jumping { animation: wiggle 0.3s ease-in-out; }
+        @keyframes wiggle {
+            0%,100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+        .dragon-shadow {
+            position: absolute; bottom: 70px; left: 15%; width: 70px; height: 15px;
+            background: rgba(0,0,0,0.2); border-radius: 50%; z-index: 9;
+            transition: transform 0.25s ease-out, opacity 0.25s;
+        }
+
+        /* 🪙 COINS & GEMS */
+        .collectible {
+            position: absolute; font-size: 35px; z-index: 6;
+            animation: bob 1s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(255,215,0,0.4));
+        }
+        @keyframes bob {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+        .collected { animation: sparkle 0.4s ease forwards; }
+        @keyframes sparkle {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* 📊 UI PANELS */
+        .ui-panel {
+            position: absolute; background: rgba(93, 46, 12, 0.85); color: white;
+            padding: 12px 16px; border-radius: 12px; border: 3px solid #FFD700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 200;
+        }
+        .top-left { top: 15px; left: 15px; min-width: 180px; }
+        .top-right { top: 15px; right: 15px; min-width: 200px; }
+        .bottom-left { bottom: 100px; left: 15px; min-width: 160px; }
+
+        /* 🎨 CUSTOMIZATION PANEL */
+        .color-btn {
+            width: 32px; height: 32px; border-radius: 50%; border: 3px solid white;
+            cursor: pointer; margin: 4px; transition: transform 0.2s;
+        }
+        .color-btn:hover { transform: scale(1.2); }
+        .color-btn.selected { border-color: #FFD700; box-shadow: 0 0 8px #FFD700; }
+
+        /* 🏆 LEADERBOARD */
+        .leaderboard { max-height: 250px; overflow-y: auto; }
+        .leader-entry {
+            padding: 6px 10px; margin: 4px 0; border-radius: 6px;
+            background: rgba(255,255,255,0.15); font-size: 14px;
+        }
+        .leader-entry:first-child { background: rgba(255,215,0,0.3); font-weight: bold; }
+        .rank-gold { color: #FFD700; }
+        .rank-silver { color: #C0C0C0; }
+        .rank-bronze { color: #CD7F32; }
+
+        /* 🎉 GAME OVER / SAVE SCORE */
+        .popup {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #FFD700, #F0C808); color: #5D2E0C;
+            padding: 30px 40px; border-radius: 20px; border: 5px solid #8B4513;
+            text-align: center; z-index: 500; display: none;
+            box-shadow: 0 0 50px rgba(255,215,0,0.5); min-width: 320px;
+        }
+        .popup h2 { font-size: 1.8rem; margin-bottom: 15px; }
+        .popup input {
+            padding: 10px 15px; font-size: 1rem; border: 3px solid #8B4513;
+            border-radius: 8px; text-align: center; margin: 10px 0; width: 100%;
+        }
+        .popup button {
+            padding: 10px 24px; font-size: 1rem; background: #8B4513; color: white;
+            border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 5px;
+        }
+        .popup button:hover { background: #A0522D; }
+
+        /* 💡 TIPS */
+        .hint-text { font-size: 13px; color: #FFD700; margin-top: 8px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <!-- ☀️ Day/Night -->
+        <div class="sun" id="sun">☀️</div>
+        <div class="moon" id="moon">🌙</div>
+        <div class="star" style="top:50px;left:80px;">⭐</div>
+        <div class="star" style="top:100px;left:200px;">⭐</div>
+        <div class="star" style="top:70px;right:180px;">⭐</div>
+        <div class="star" style="top:110px;right:300px;">⭐</div>
+
+        <!-- ☁️ Clouds -->
+        <div class="cloud" style="top:40px;">☁️</div>
+        <div class="cloud" style="top:100px; animation-delay:15s;">☁️</div>
+
+        <!-- 🏔️ Mountains -->
+        <div class="mountains"></div>
+
+        <!-- 🌲 Trees -->
+        <div class="tree" style="left:5%;">🌲</div>
+        <div class="tree" style="left:15%;">🌳</div>
+        <div class="tree" style="right:5%;">🌲</div>
+        <div class="tree" style="right:15%;">🌳</div>
+
+        <!-- 🐉 THE DRAGON -->
+        <div class="dragon-shadow" id="dragonShadow"></div>
+        <div class="dragon" id="dragon">🐲</div>
+
+        <!-- 🌿 Ground -->
+        <div class="ground"></div>
+
+        <!-- 📊 Score Panel -->
+        <div class="ui-panel top-left">
+            <div style="font-weight:bold; font-size:16px; margin-bottom:8px;">🐉 <span id="dragonName">My Dragon</span></div>
+            <div>🪙 Coins: <span id="coinCount">0</span></div>
+            <div style="margin-top:4px;">💎 Gems: <span id="gemCount">0</span>/5</div>
+            <div style="margin-top:4px;">⭐ Score: <span id="score">0</span></div>
+            <div class="hint-text">Click or SPACE to jump!</div>
+        </div>
+
+        <!-- 🎨 Customization Panel -->
+        <div class="ui-panel bottom-left">
+            <div style="font-weight:bold; margin-bottom:6px;">🎨 Dragon Color</div>
+            <div style="display:flex; flex-wrap:wrap;">
+                <button class="color-btn selected" data-emoji="🐲" style="background:#4CAF50;"></button>
+                <button class="color-btn" data-emoji="🐉" style="background:#2196F3;"></button>
+                <button class="color-btn" data-emoji="🦕" style="background:#FF9800;"></button>
+                <button class="color-btn" data-emoji="🐲" style="background:#9C27B0;"></button>
+                <button class="color-btn" data-emoji="🦖" style="background:#F44336;"></button>
+            </div>
+            <div style="margin-top:8px;">
+                <button onclick="changeDragonName()" style="padding:4px 10px; font-size:13px; background:#FFD700; color:#5D2E0C; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">✏️ Rename Dragon</button>
+            </div>
+        </div>
+
+        <!-- 🏆 Leaderboard -->
+        <div class="ui-panel top-right">
+            <div style="font-weight:bold; font-size:16px; margin-bottom:8px;">🏆 Kingdom Leaderboard</div>
+            <div class="leaderboard" id="leaderboard">
+                <div style="text-align:center; opacity:0.7; padding:10px;">Play to see scores!</div>
+            </div>
+        </div>
+
+        <!-- 🎉 Game Over / Save Score Popup -->
+        <div class="popup" id="saveScorePopup">
+            <h2>🎉 Great Job!</h2>
+            <p>Your Score: <strong id="finalScore">0</strong></p>
+            <p>Enter your name for the Kingdom Leaderboard:</p>
+            <input type="text" id="playerNameInput" placeholder="Your Name" maxlength="15">
+            <br>
+            <button onclick="saveScore()">🏆 Save Score</button>
+            <button onclick="closePopup()">Keep Playing</button>
+            <button onclick="location.reload()">🔄 Restart</button>
+        </div>
+    </div>
+
+    <script src="dragon.js"></script>
+</body>
+</html>
