@@ -1,325 +1,52 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🏰 Letter K Kingdom — Interactive Scene</title>
-    <style>
-        :root {
-            --white: #FFFFFF;
-            --yellow: #FFD700;
-            --brown: #8B4513;
-            --dark-brown: #5D2E0C;
-            --grass: #228B22;
-            --sky-day: #87CEEB;
-            --sky-night: #191970;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-        }
-
-        #scene {
-            width: 100vw;
-            height: 100vh;
-            background-color: var(--sky-day);
-            position: relative;
-            transition: background 1.5s ease;
-        }
-
-        /* ========== SCORE & RANK PANEL ========== */
-        .score-panel {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(139, 69, 19, 0.85);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 12px;
-            border: 3px solid var(--yellow);
-            font-family: Arial, sans-serif;
-            z-index: 100;
-        }
-
-        .score-panel .points {
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .score-panel .rank {
-            font-size: 16px;
-            margin-top: 8px;
-            color: var(--yellow);
-        }
-
-        /* ========== CLOUDS ========== */
-        .cloud {
-            width: 120px;
-            height: 50px;
-            background: var(--white);
-            border-radius: 50px;
-            position: absolute;
-            animation: float 25s linear infinite;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-        .cloud::before, .cloud::after {
-            content: '';
-            width: 60px;
-            height: 60px;
-            background: var(--white);
-            border-radius: 50%;
-            position: absolute;
-        }
-        .cloud::before { top: -30px; left: 15px; }
-        .cloud::after { top: -20px; right: 15px; }
-        @keyframes float {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(100vw + 200px)); }
-        }
-        .cloud.fast {
-            animation: zoomCloud 3s ease-in-out forwards;
-        }
-        @keyframes zoomCloud {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(100vw + 300px)); }
-        }
-
-        /* ========== CASTLE ========== */
-        .castle {
-            position: absolute;
-            bottom: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        .castle-wall {
-            width: 320px;
-            height: 180px;
-            background: var(--brown);
-            border-top: 20px solid var(--dark-brown);
-            position: relative;
-        }
-        .tower {
-            width: 70px;
-            height: 120px;
-            background: var(--brown);
-            position: absolute;
-            bottom: 180px;
-        }
-        .tower.left { left: 0; }
-        .tower.right { right: 0; }
-        .window {
-            width: 25px;
-            height: 35px;
-            background: var(--white);
-            position: absolute;
-        }
-        .door {
-            width: 60px;
-            height: 90px;
-            background: var(--dark-brown);
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 30px 30px 0 0;
-        }
-
-        /* ========== FLAG ========== */
-        .flagpole {
-            width: 4px;
-            height: 110px;
-            background: var(--dark-brown);
-            position: absolute;
-            top: -110px;
-            left: 50%;
-        }
-        .flag {
-            width: 55px;
-            height: 35px;
-            background: var(--yellow);
-            position: absolute;
-            top: -105px;
-            left: 50%;
-            animation: wave 1s ease-in-out infinite;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        @keyframes wave {
-            0%, 100% { transform: skewY(0deg); }
-            50% { transform: skewY(6deg); }
-        }
-
-        /* ========== GIANT LETTER K ========== */
-        .giantK {
-            font-size: 140px;
-            font-weight: bold;
-            color: var(--yellow);
-            text-shadow: 0 0 15px var(--yellow);
-            position: absolute;
-            bottom: 260px;
-            left: 50%;
-            transform: translateX(-50%);
-            transition: text-shadow 0.4s ease;
-            user-select: none;
-        }
-        .sparkle {
-            animation: sparkle 0.6s ease;
-        }
-        @keyframes sparkle {
-            0% { text-shadow: 0 0 15px var(--yellow); }
-            50% { text-shadow: 0 0 45px var(--yellow), 0 0 70px var(--white); }
-            100% { text-shadow: 0 0 15px var(--yellow); }
-        }
-
-        /* ========== KNIGHT ========== */
-        .knight {
-            font-size: 70px;
-            position: absolute;
-            bottom: 100px;
-            left: 15%;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-        .wave {
-            animation: knightWave 0.7s ease;
-        }
-        @keyframes knightWave {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(20deg); }
-        }
-
-        /* ========== HORSE ========== */
-        .horse {
-            font-size: 60px;
-            position: absolute;
-            bottom: 100px;
-            left: -80px;
-            transition: left 2.5s ease-in-out;
-        }
-
-        /* ========== EAGLE ========== */
-        .eagle {
-            font-size: 50px;
-            position: absolute;
-            top: 80px;
-            left: -70px;
-            transition: top 0.5s ease;
-        }
-
-        /* ========== SUN & MOON ========== */
-        .sun {
-            font-size: 80px;
-            position: absolute;
-            top: 30px;
-            right: 50px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-        .sun:hover {
-            transform: scale(1.1);
-        }
-        .moon {
-            font-size: 70px;
-            position: absolute;
-            top: 35px;
-            right: 140px;
-            cursor: pointer;
-            display: none;
-            transition: transform 0.3s ease;
-        }
-        .moon:hover {
-            transform: scale(1.1);
-        }
-
-        /* ========== GRASS & FLOWERS ========== */
-        .grass {
-            width: 100%;
-            height: 100px;
-            background: var(--grass);
-            position: absolute;
-            bottom: 0;
-            cursor: pointer;
-        }
-        .flower {
-            font-size: 35px;
-            position: absolute;
-            bottom: 100px;
-            animation: popUp 0.4s ease;
-            pointer-events: none;
-        }
-        @keyframes popUp {
-            0% { transform: scale(0); opacity: 0; }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* ========== STARS ========== */
-        .star {
-            color: var(--white);
-            font-size: 25px;
-            position: absolute;
-            display: none;
-            animation: twinkle 1s infinite;
-        }
-        @keyframes twinkle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
-        }
-
-        /* ========== HELP TOOLTIPS ========== */
-        .tooltip {
-            position: absolute;
-            background: rgba(0,0,0,0.75);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            pointer-events: none;
-            z-index: 200;
-            white-space: nowrap;
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="kingdom.css">
 </head>
 <body>
     <div id="scene">
-        <!-- 🎯 Catch the Golden K Game -->
-        <div class="golden-k-game" id="goldenK" style="font-size:60px; color:#FFD700; font-weight:bold; position:absolute; cursor:pointer; display:none; text-shadow:0 0 10px #FFD700;">K</div>
-        
-        <div style="position:absolute; top:130px; left:15px; background:rgba(139,69,19,0.9); color:white; padding:10px 15px; border-radius:8px; border:2px solid #FFD700; font-size:16px; z-index:50;">
-            🎯 Score: <span id="catchScore">0</span> | ⏱️ Time: <span id="catchTime">10</span>s
-            <br>
-            <button id="startCatchGame" style="margin-top:5px; padding:5px 10px; background:#FFD700; color:#5D2E0C; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">Start Game</button>
+        <!-- 📊 Top-Left HUD Panels (Stacked Cleanly) -->
+        <div class="hud-container">
+            <div class="hud-box">
+                <div class="points">⭐ Kingdom Points: <span id="score">0</span>/7</div>
+                <div class="rank" id="rank">🥉 Bronze Squire — New Explorer</div>
+            </div>
+
+            <div class="hud-box">
+                💰 Treasure Found: <span id="treasureCount">0</span>/4
+            </div>
+
+            <div class="hud-box">
+                🎯 Catch K: <span id="catchScore">0</span> | ⏱️ <span id="catchTime">10</span>s
+                <br>
+                <button class="hud-btn" id="startCatchGame">Start Catch K</button>
+            </div>
+
+            <div class="hud-box">
+                ⚔️ Defend: <span id="lives">❤️❤️❤️</span> | ⏱️ <span id="surviveTime">30</span>s
+                <br>
+                <button class="hud-btn" id="startDefendGame">Protect Kingdom</button>
+            </div>
         </div>
 
-        <!-- 📦 Treasure Chest Game -->
-        <div class="treasure-chest" id="chest1" style="bottom:130px; left:25%; font-size:50px; cursor:pointer;">📦</div>
-        <div class="coins" id="coins1" style="bottom:140px; left:26%; font-size:30px; display:none;">💰✨</div>
-        <div class="treasure-chest" id="chest2" style="bottom:130px; left:35%; font-size:50px; cursor:pointer;">📦</div>
-        <div class="coins" id="coins2" style="bottom:140px; left:36%; font-size:30px; display:none;">💰✨</div>
-        <div class="treasure-chest" id="chest3" style="bottom:130px; right:25%; font-size:50px; cursor:pointer;">📦</div>
-        <div class="coins" id="coins3" style="bottom:140px; right:26%; font-size:30px; display:none;">💰✨</div>
-        <div class="treasure-chest" id="chest4" style="bottom:130px; right:35%; font-size:50px; cursor:pointer;">📦</div>
-        <div class="coins" id="coins4" style="bottom:140px; right:36%; font-size:30px; display:none;">💰✨</div>
+        <!-- 🎯 Catch the Golden K Target -->
+        <div class="golden-k-game" id="goldenK">K</div>
 
-        <!-- Score Display -->
-        <div style="position:absolute; top:80px; left:15px; background:rgba(139,69,19,0.9); color:white; padding:10px 15px; border-radius:8px; border:2px solid #FFD700; font-size:16px; z-index:50;">
-            💰 Treasure Found: <span id="treasureCount">0</span>/4
-        </div>
+        <!-- 📦 Treasure Chests -->
+        <div class="treasure-chest" id="chest1" style="left: 22%;">📦</div>
+        <div class="coins" id="coins1" style="left: 22%;">💰✨</div>
 
-        <!-- 📊 Score & Rank Panel -->
-        <div class="score-panel">
-            <div class="points">⭐ Kingdom Points: <span id="score">0</span>/7</div>
-            <div class="rank" id="rank">🥉 Bronze Squire — New Explorer</div>
-        </div>
+        <div class="treasure-chest" id="chest2" style="left: 31%;">📦</div>
+        <div class="coins" id="coins2" style="left: 31%;">💰✨</div>
+
+        <div class="treasure-chest" id="chest3" style="right: 31%;">📦</div>
+        <div class="coins" id="coins3" style="right: 31%;">💰✨</div>
+
+        <div class="treasure-chest" id="chest4" style="right: 22%;">📦</div>
+        <div class="coins" id="coins4" style="right: 22%;">💰✨</div>
 
         <!-- ☁️ Clouds -->
         <div class="cloud" id="cloud1" style="top: 70px;"></div>
@@ -364,16 +91,23 @@
         <!-- 🌿 Grass -->
         <div class="grass" id="grass"></div>
 
+        <!-- 📱 Bottom Controls (Keyboard + Mobile Touch) -->
+        <div class="controls-bar">
+            <button class="ctrl-btn" id="btnK">✨ Sparkle (K)</button>
+            <button class="ctrl-btn" id="btnHorse">🐴 Gallop (Space)</button>
+            <button class="ctrl-btn" id="btnEagle">🦅 Fly Fast (E)</button>
+            <a href="index.html" class="ctrl-btn home">🏠 Home</a>
+        </div>
+
         <!-- 💬 Hidden Tooltips -->
         <div class="tooltip" id="ttKnight">👆 Click me to wave!</div>
-        <div class="tooltip" id="ttK">⌨️ Press K to sparkle!</div>
+        <div class="tooltip" id="ttK">⌨️ Press K or click to sparkle!</div>
         <div class="tooltip" id="ttSun">👆 Click to change day/night!</div>
         <div class="tooltip" id="ttGrass">👆 Click to grow flowers!</div>
         <div class="tooltip" id="ttCloud">👆 Click to zoom!</div>
         <div class="tooltip" id="ttFlag">👆 Click to change colour!</div>
     </div>
 
-    <!-- Link to your JavaScript file -->
     <script src="main.js"></script>
 </body>
 </html>
