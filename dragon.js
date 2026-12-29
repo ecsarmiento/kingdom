@@ -4,9 +4,9 @@
 
 // ========== GAME SETTINGS ==========
 const GRAVITY = 0.6;
-const JUMP_FORCE = -14;
-const GROUND_PERCENT = 12; // 12vh from bottom
-const GAME_SPEED = 3.5;
+const JUMP_FORCE = 14; // Positive force pushes dragon UP
+const GROUND_PERCENT = 12;
+const GAME_SPEED = 4;
 
 // ========== ELEMENTS ==========
 const game = document.getElementById('game');
@@ -25,17 +25,15 @@ let playerName = localStorage.getItem('kingdomPlayerName') || 'Hero';
 let score = 0;
 let coinsCollected = 0;
 let gemsCollected = 0;
-let totalGems = 5;
-let isDay = true;
-let dragonJumpHeight = 0; // How far ABOVE the ground
+const totalGems = 5;
+let dragonJumpHeight = 0;
 let dragonVelocity = 0;
 let isJumping = false;
 let gameActive = true;
 let collectibles = [];
-let gameLoop;
-let spawnTimer;
+let gameLoop = null;
+let spawnTimer = null;
 
-// Update display
 dragonNameEl.textContent = dragonName;
 
 // ========== 🐉 DRAGON CUSTOMIZATION ==========
@@ -58,7 +56,6 @@ function changeDragonName() {
 
 // ========== 🌙 DAY & NIGHT CYCLE ==========
 sun.addEventListener('click', () => {
-    isDay = false;
     game.style.background = 'linear-gradient(180deg, #191970 0%, #2F2F4F 60%, #1a472a 100%)';
     sun.style.display = 'none';
     moon.style.display = 'block';
@@ -66,44 +63,54 @@ sun.addEventListener('click', () => {
 });
 
 moon.addEventListener('click', () => {
-    isDay = true;
     game.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 60%, #90EE90 100%)';
     sun.style.display = 'block';
     moon.style.display = 'none';
     stars.forEach(s => s.style.display = 'none');
 });
 
-// ========== 🐉 JUMP MECHANICS — FIXED ==========
+// ========== 🐉 JUMP MECHANICS ==========
 function jump() {
-    if (!gameActive) return;
+    // Prevent double/infinite jumping while in mid-air
+    if (!gameActive || isJumping) return; 
     dragonVelocity = JUMP_FORCE;
     isJumping = true;
     dragon.classList.add('jumping');
 }
 
-// Click or Space to jump
-dragon.addEventListener('click', jump);
+// Allow clicking anywhere on the game screen or pressing Space/Up Arrow
+game.addEventListener('pointerdown', (e) => {
+    // Avoid jumping when clicking UI buttons
+    if (e.target.tagName !== 'BUTTON') jump();
+});
+
 document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
         e.preventDefault();
         jump();
     }
 });
 
-// ========== 🪙 SPAWN COLLECTIBLES FROM RIGHT SIDE ==========
+// ========== 🪙 SPAWN ITEMS & HAZARDS ==========
 function spawnCollectible() {
     if (!gameActive) return;
     
-    const types = ['🪙', '🪙', '🪙', '💎'];
+    // Added fire hazard (🔥) on the ground so jumping has a challenge
+    const types = ['🪙', '🪙', '💎', '🔥'];
     const type = types[Math.floor(Math.random() * types.length)];
     
     const item = document.createElement('div');
     item.className = 'collectible';
     item.textContent = type;
-    item.style.right = '-50px'; // Start off-screen RIGHT
-    // Random height between ~20% and ~55% of screen height
-    item.style.bottom = `${20 + Math.random() * 35}%`;
+    item.style.right = '-50px';
     item.dataset.type = type;
+
+    if (type === '🔥') {
+        item.style.bottom = `${GROUND_PERCENT}vh`; // Place hazards on the ground
+    } else {
+        item.style.bottom = `${20 + Math.random() * 30}%`; // Place rewards in the air
+    }
+
     game.appendChild(item);
     collectibles.push(item);
 }
@@ -112,25 +119,22 @@ function spawnCollectible() {
 function checkCollision(item) {
     const dragonRect = dragon.getBoundingClientRect();
     const itemRect = item.getBoundingClientRect();
-    
-    // Smaller hitbox for better gameplay
     const buffer = 15;
+
     return !(dragonRect.right - buffer < itemRect.left || 
              dragonRect.left + buffer > itemRect.right || 
              dragonRect.bottom - buffer < itemRect.top || 
              dragonRect.top + buffer > itemRect.bottom);
 }
 
-// ========== 🔄 MAIN GAME LOOP — DRAGON STILL STAYS! ==========
+// ========== 🔄 MAIN GAME LOOP ==========
 function update() {
     if (!gameActive) return;
     
- 
-    // === DRAGON PHYSICS ===
-    dragonVelocity += GRAVITY;
+    // === FIXED DRAGON PHYSICS ===
     dragonJumpHeight += dragonVelocity;
+    dragonVelocity -= GRAVITY; // Gravity pulls height down toward 0
     
-    // Ground collision
     if (dragonJumpHeight <= 0) {
         dragonJumpHeight = 0;
         dragonVelocity = 0;
@@ -138,56 +142,62 @@ function update() {
         dragon.classList.remove('jumping');
     }
     
-    // Update dragon vertical position — stays at fixed left position!
     dragon.style.bottom = `calc(${GROUND_PERCENT}vh + ${dragonJumpHeight}px)`;
     
     // Update shadow
-    const maxJumpHeight = 150;
-    const shadowScale = isJumping 
-        ? Math.max(0.3, 1 - (dragonJumpHeight / maxJumpHeight) * 0.6) 
-        : 1;
-    const shadowOpacity = isJumping 
-        ? Math.max(0.2, 0.6 - (dragonJumpHeight / maxJumpHeight) * 0.4) 
-        : 0.6;
+    const maxJumpHeight = 160;
+    const shadowScale = isJumping ? Math.max(0.3, 1 - (dragonJumpHeight / maxJumpHeight) * 0.6) : 1;
+    const shadowOpacity = isJumping ? Math.max(0.2, 0.6 - (dragonJumpHeight / maxJumpHeight) * 0.4) : 0.6;
     dragonShadow.style.transform = `scaleX(${shadowScale})`;
     dragonShadow.style.opacity = shadowOpacity;
     
-    // === MOVE COLLECTIBLES LEFTWARD ===
-    collectibles.forEach((item, index) => {
+    // === LOOP BACKWARD TO SAFELY REMOVE ITEMS ===
+    for (let i = collectibles.length - 1; i >= 0; i--) {
+        const item = collectibles[i];
         let rightPos = parseFloat(item.style.right) || -50;
         rightPos += GAME_SPEED;
         item.style.right = `${rightPos}px`;
         
-        // Collision check
-        if (checkCollision(item) && !item.classList.contains('collected')) {
-            item.classList.add('collected');
-            
-            if (item.dataset.type === '🪙') {
+        if (checkCollision(item)) {
+            const type = item.dataset.type;
+
+            if (type === '🔥') {
+                // Hit a hazard -> Game Over
+                showSaveScorePopup();
+                return;
+            }
+
+            if (type === '🪙') {
                 coinsCollected++;
                 score += 10;
-            } else if (item.dataset.type === '💎') {
+            } else if (type === '💎') {
                 gemsCollected++;
                 score += 50;
             }
             
-            // Update UI
             document.getElementById('coinCount').textContent = coinsCollected;
             document.getElementById('gemCount').textContent = `${gemsCollected}/${totalGems}`;
             document.getElementById('score').textContent = score;
             
-            // Remove collected item
-            setTimeout(() => {
-                item.remove();
-                collectibles.splice(index, 1);
-            }, 400);
+            // Remove immediately from active array, animate out visually
+            collectibles.splice(i, 1);
+            item.classList.add('collected');
+            setTimeout(() => item.remove(), 300);
+
+            // End round once all 5 gems are collected
+            if (gemsCollected >= totalGems) {
+                showSaveScorePopup();
+                return;
+            }
+            continue;
         }
         
-        // Remove items that pass the dragon & go off-screen left
+        // Remove off-screen items
         if (rightPos > window.innerWidth + 100) {
             item.remove();
-            collectibles.splice(index, 1);
+            collectibles.splice(i, 1);
         }
-    });
+    }
 }
 
 // ========== 🏆 LEADERBOARD SYSTEM ==========
@@ -199,9 +209,7 @@ function getLeaderboard() {
 function saveToLeaderboard(name, finalScore) {
     let leaderboard = getLeaderboard();
     leaderboard.push({ name: name.trim(), score: finalScore });
-    // Sort by highest score first
     leaderboard.sort((a, b) => b.score - a.score);
-    // Keep only top 10
     leaderboard = leaderboard.slice(0, 10);
     localStorage.setItem('kingdomLeaderboard', JSON.stringify(leaderboard));
     renderLeaderboard();
@@ -216,11 +224,10 @@ function renderLeaderboard() {
     
     leaderboardEl.innerHTML = leaderboard.map((entry, index) => {
         let rankClass = '';
-        let medal = '';
+        let medal = `${index + 1}.`;
         if (index === 0) { rankClass = 'rank-gold'; medal = '🥇'; }
         else if (index === 1) { rankClass = 'rank-silver'; medal = '🥈'; }
         else if (index === 2) { rankClass = 'rank-bronze'; medal = '🥉'; }
-        else { medal = `${index + 1}.`; }
         
         return `<div class="leader-entry">
             <span class="${rankClass}">${medal}</span>
@@ -229,7 +236,7 @@ function renderLeaderboard() {
     }).join('');
 }
 
-// ========== 🎉 SAVE SCORE POPUP HANDLERS ==========
+// ========== 🎉 POPUP & GAME STATE HANDLERS ==========
 function showSaveScorePopup() {
     gameActive = false;
     clearInterval(gameLoop);
@@ -251,29 +258,36 @@ function saveScore() {
 
 function closePopup() {
     saveScorePopup.style.display = 'none';
+    // Resume the game loops if user clicks "Keep Playing"
+    if (!gameActive) {
+        gameActive = true;
+        startLoops();
+    }
 }
 
 function resetGame() {
+    clearInterval(gameLoop);
+    clearInterval(spawnTimer);
+    
     score = 0;
     coinsCollected = 0;
     gemsCollected = 0;
     dragonJumpHeight = 0;
     dragonVelocity = 0;
+    isJumping = false;
     gameActive = true;
     
-    // Clear all remaining collectibles
     collectibles.forEach(item => item.remove());
     collectibles = [];
     
-    // Reset UI
     document.getElementById('coinCount').textContent = '0';
     document.getElementById('gemCount').textContent = `0/${totalGems}`;
     document.getElementById('score').textContent = '0';
     
-    startGame();
+    saveScorePopup.style.display = 'none';
+    startLoops();
 }
 
-// End game manually — press E key
 document.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'e' && gameActive) {
         showSaveScorePopup();
@@ -281,16 +295,14 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ========== 🚀 START THE GAME ==========
-function startGame() {
-    renderLeaderboard();
-    // Spawn coins/gems every 1.2–2.5 seconds
-    spawnTimer = setInterval(spawnCollectible, 1200 + Math.random() * 1300);
-    // Game loop — ~60fps
+function startLoops() {
+    clearInterval(gameLoop);
+    clearInterval(spawnTimer);
+    spawnTimer = setInterval(spawnCollectible, 1400);
     gameLoop = setInterval(update, 1000 / 60);
 }
 
-// Initialize everything on page load
 window.addEventListener('load', () => {
-    startGame();
-    console.log('🐉 KINGDOM DRAGON JUMP Loaded! Jump with Click or Spacebar! 🎮');
+    renderLeaderboard();
+    startLoops();
 });
