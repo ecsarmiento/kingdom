@@ -5,28 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>🐉 KINGDOM DRAGON JUMP</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', cursive, sans-serif; }
-        html, body { height: 100%; overflow: hidden; }
-        body { touch-action: manipulation; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-        /* ========== MAIN SCENE — FULL RESPONSIVE ========== */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: manipulation; /* Prevents double-tap zoom on mobile */
+        }
+
+        /* ========== MAIN SCENE ========== */
         #game {
             width: 100vw;
-            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height fits mobile browsers properly */
             position: relative;
             overflow: hidden;
             background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 60%, #90EE90 100%);
-            transition: background 2s ease;
+            transition: background 1.5s ease;
         }
 
         /* ☀️ Sun & Moon */
-        .sun { font-size: clamp(40px, 6vw, 70px); position: absolute; top: 3%; right: 5%; cursor: pointer; z-index: 100; }
-        .moon { font-size: clamp(35px, 5vw, 55px); position: absolute; top: 4%; right: 15%; cursor: pointer; z-index: 100; display: none; }
-        .star { position: absolute; color: white; font-size: clamp(12px, 2vw, 18px); display: none; animation: twinkle 1.5s infinite; }
-        @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+        .sun {
+            font-size: 56px;
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            z-index: 100;
+        }
+        .moon {
+            font-size: 48px;
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+        }
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 16px;
+            display: none;
+            animation: twinkle 1.5s infinite;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
         /* ☁️ Clouds */
-        .cloud { position: absolute; font-size: clamp(40px, 8vw, 70px); animation: floatCloud 30s linear infinite; z-index: 2; }
+        .cloud {
+            position: absolute;
+            font-size: 60px;
+            animation: floatCloud 30s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
         @keyframes floatCloud {
             0% { transform: translateX(-150px); }
             100% { transform: translateX(calc(100vw + 150px)); }
@@ -34,138 +75,285 @@
 
         /* 🏔️ Mountains */
         .mountains {
-            position: absolute; bottom: 12vh; width: 100%; height: 25vh; min-height: 120px;
+            position: absolute;
+            bottom: 80px;
+            width: 100%;
+            height: 160px;
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath fill='%236B8E6B' d='M0,200 L150,80 L300,160 L450,40 L600,130 L750,60 L900,140 L1050,50 L1200,120 L1200,200 Z'/%3E%3C/svg%3E") no-repeat bottom;
-            background-size: cover; opacity: 0.7; z-index: 1;
+            background-size: cover;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
         }
 
         /* 🌲 Trees */
-        .tree { position: absolute; font-size: clamp(30px, 5vw, 45px); bottom: 12vh; z-index: 2; }
+        .tree {
+            position: absolute;
+            font-size: 42px;
+            bottom: 80px;
+            z-index: 2;
+            pointer-events: none;
+        }
 
         /* 🌿 Ground */
         .ground {
-            position: absolute; bottom: 0; width: 100%; height: 12vh; min-height: 60px;
-            background: linear-gradient(180deg, #32CD32, #228B22); z-index: 5;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, #32CD32, #228B22);
+            border-top: 4px solid #1E7B1E;
+            z-index: 5;
         }
 
-        /* 🐉 THE DRAGON — NOW FIXED POSITION! */
+        /* 🐉 THE DRAGON (Removed 'transition: bottom' so JS 60fps physics are instant) */
         .dragon {
-            position: absolute; bottom: 12vh; left: 12%; font-size: clamp(50px, 10vw, 80px); z-index: 10;
-            transition: bottom 0.25s ease-out; cursor: pointer;
+            position: absolute;
+            bottom: 80px;
+            left: 15%;
+            font-size: 72px;
+            line-height: 1;
+            z-index: 10;
+            cursor: pointer;
             filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
         }
         .dragon.jumping { animation: wiggle 0.3s ease-in-out; }
         @keyframes wiggle {
-            0%,100% { transform: rotate(0deg); }
+            0%, 100% { transform: rotate(0deg); }
             25% { transform: rotate(-8deg); }
             75% { transform: rotate(8deg); }
         }
         .dragon-shadow {
-            position: absolute; bottom: 10vh; left: 12%; width: clamp(40px, 8vw, 70px); height: clamp(10px, 2vw, 15px);
-            background: rgba(0,0,0,0.2); border-radius: 50%; z-index: 9;
-            transition: transform 0.25s ease-out, opacity 0.25s;
+            position: absolute;
+            bottom: 72px;
+            left: 15%;
+            width: 65px;
+            height: 14px;
+            background: rgba(0,0,0,0.25);
+            border-radius: 50%;
+            z-index: 9;
         }
 
-        /* 🪙 COINS & GEMS — COMING FROM RIGHT SIDE */
+        /* 🪙 COINS, GEMS & HAZARDS */
         .collectible {
-            position: absolute; font-size: clamp(25px, 5vw, 35px); z-index: 6;
-            animation: bob 1s ease-in-out infinite alternate;
+            position: absolute;
+            font-size: 34px;
+            line-height: 1;
+            z-index: 6;
+            animation: bob 0.9s ease-in-out infinite alternate;
             filter: drop-shadow(0 0 8px rgba(255,215,0,0.4));
+            pointer-events: none;
         }
         @keyframes bob {
             0% { transform: translateY(0); }
-            100% { transform: translateY(-12px); }
+            100% { transform: translateY(-10px); }
         }
-        .collected { animation: sparkle 0.4s ease forwards; }
+        .collected { animation: sparkle 0.3s ease forwards; }
         @keyframes sparkle {
             0% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.5); }
             100% { transform: scale(0); opacity: 0; }
         }
 
-        /* 📊 UI PANELS — RESPONSIVE */
+        /* 📊 UI PANELS */
         .ui-panel {
-            position: absolute; background: rgba(93, 46, 12, 0.85); color: white;
-            padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 16px); border-radius: 12px; border: 3px solid #FFD700;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 200;
-            max-width: 90vw;
+            position: absolute;
+            background: rgba(93, 46, 12, 0.88);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 200;
         }
-        .top-left { top: 3%; left: 3%; min-width: 160px; max-width: 220px; }
-        .top-right { top: 3%; right: 3%; min-width: 160px; max-width: 240px; font-size: 0.9em; }
-        .bottom-left { bottom: 15vh; left: 3%; min-width: 150px; max-width: 200px; }
+        .top-left { top: 12px; left: 12px; min-width: 175px; }
+        .top-right { top: 12px; right: 12px; width: 210px; }
+        .bottom-left { bottom: 92px; left: 12px; }
 
         /* 🎨 CUSTOMIZATION PANEL */
+        .color-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
         .color-btn {
-            width: clamp(24px, 6vw, 32px); height: clamp(24px, 6vw, 32px); border-radius: 50%; border: 3px solid white;
-            cursor: pointer; margin: 3px; transition: transform 0.2s;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: transform 0.2s;
         }
-        .color-btn:hover { transform: scale(1.2); }
+        .color-btn:hover { transform: scale(1.15); }
         .color-btn.selected { border-color: #FFD700; box-shadow: 0 0 8px #FFD700; }
 
+        .rename-btn {
+            margin-top: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            background: #FFD700;
+            color: #5D2E0C;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
         /* 🏆 LEADERBOARD */
-        .leaderboard { max-height: 40vh; overflow-y: auto; margin-top: 5px; }
+        .leaderboard { max-height: 180px; overflow-y: auto; }
         .leader-entry {
-            padding: 5px 8px; margin: 3px 0; border-radius: 6px;
-            background: rgba(255,255,255,0.15); font-size: 0.85em;
+            padding: 5px 8px;
+            margin: 4px 0;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.15);
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .leader-entry:first-child { background: rgba(255,215,0,0.3); font-weight: bold; }
         .rank-gold { color: #FFD700; }
         .rank-silver { color: #C0C0C0; }
         .rank-bronze { color: #CD7F32; }
 
-        /* 🎉 GAME OVER / SAVE SCORE — CENTERED & RESPONSIVE */
+        /* 🎉 GAME OVER / SAVE SCORE POPUP */
         .popup {
-            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: linear-gradient(135deg, #FFD700, #F0C808); color: #5D2E0C;
-            padding: clamp(20px, 5vw, 30px) clamp(25px, 6vw, 40px); border-radius: 20px; border: 5px solid #8B4513;
-            text-align: center; z-index: 500; display: none;
-            box-shadow: 0 0 50px rgba(255,215,0,0.5);
-            width: 90%; max-width: 380px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #FFD700, #F0C808);
+            color: #5D2E0C;
+            padding: 24px 20px;
+            border-radius: 20px;
+            border: 4px solid #8B4513;
+            text-align: center;
+            z-index: 500;
+            display: none;
+            box-shadow: 0 0 50px rgba(0,0,0,0.6);
+            width: 90%;
+            max-width: 360px;
         }
-        .popup h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); margin-bottom: 15px; }
+        .popup h2 { font-size: 1.6rem; margin-bottom: 10px; }
         .popup input {
-            padding: 10px 15px; font-size: 1rem; border: 3px solid #8B4513;
-            border-radius: 8px; text-align: center; margin: 10px 0; width: 100%;
+            padding: 10px 12px;
+            font-size: 1rem;
+            border: 3px solid #8B4513;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+            width: 100%;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .popup-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
         }
         .popup button {
-            padding: 10px 20px; font-size: 0.95rem; background: #8B4513; color: white;
-            border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 5px;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1 1 auto;
         }
         .popup button:hover { background: #A0522D; }
 
-        /* 💡 TIPS */
-        .hint-text { font-size: 0.8em; color: #FFD700; margin-top: 8px; font-style: italic; }
+        .hint-text { font-size: 12px; color: #FFD700; margin-top: 6px; font-style: italic; }
 
-        /* Hide elements on very small screens if needed */
-        @media (max-width: 480px) {
-            .top-right { display: none; }
+        /* 📱 MOBILE RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .sun, .moon {
+                font-size: 38px;
+                top: 8px;
+            }
+            .top-left {
+                top: 8px;
+                left: 8px;
+                min-width: auto;
+                width: 44%;
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .top-right {
+                top: 8px;
+                right: 8px;
+                width: 44%;
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .leaderboard {
+                max-height: 95px; /* Compact leaderboard so jump area stays clear */
+            }
+            .leader-entry {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+            .bottom-left {
+                bottom: 8px; /* Tuck customization cleanly inside the grass bar on mobile */
+                left: 8px;
+                right: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 6px 10px;
+                background: rgba(93, 46, 12, 0.92);
+            }
+            .bottom-left .panel-title {
+                display: none; /* Save horizontal space on small phones */
+            }
+            .color-btn {
+                width: 26px;
+                height: 26px;
+            }
+            .rename-btn {
+                margin-top: 0;
+                width: auto;
+                padding: 6px 10px;
+            }
+
+            .dragon {
+                font-size: 58px;
+                left: 10%;
+            }
+            .dragon-shadow {
+                left: 10%;
+                width: 52px;
+            }
+            .collectible {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
 <body>
     <div id="game">
         <!-- ☀️ Day/Night -->
-        <div class="sun" id="sun">☀️</div>
-        <div class="moon" id="moon">🌙</div>
-        <div class="star" style="top:8%;left:8%;">⭐</div>
-        <div class="star" style="top:15%;left:25%;">⭐</div>
-        <div class="star" style="top:10%;right:25%;">⭐</div>
-        <div class="star" style="top:18%;right:10%;">⭐</div>
+        <div class="sun" id="sun" title="Switch to Night">☀️</div>
+        <div class="moon" id="moon" title="Switch to Day">🌙</div>
+        <div class="star" style="top:50px; left:80px;">⭐</div>
+        <div class="star" style="top:100px; left:200px;">⭐</div>
+        <div class="star" style="top:70px; right:180px;">⭐</div>
+        <div class="star" style="top:110px; right:300px;">⭐</div>
 
         <!-- ☁️ Clouds -->
-        <div class="cloud" style="top:5%;">☁️</div>
-        <div class="cloud" style="top:12%; animation-delay:15s;">☁️</div>
+        <div class="cloud" style="top:40px;">☁️</div>
+        <div class="cloud" style="top:100px; animation-delay:15s;">☁️</div>
 
         <!-- 🏔️ Mountains -->
         <div class="mountains"></div>
 
         <!-- 🌲 Trees -->
-        <div class="tree" style="left:3%;">🌲</div>
-        <div class="tree" style="left:18%;">🌳</div>
-        <div class="tree" style="right:3%;">🌲</div>
-        <div class="tree" style="right:18%;">🌳</div>
+        <div class="tree" style="left:5%;">🌲</div>
+        <div class="tree" style="left:15%;">🌳</div>
+        <div class="tree" style="right:5%;">🌲</div>
+        <div class="tree" style="right:15%;">🌳</div>
 
-        <!-- 🐉 THE DRAGON — STAYS IN PLACE! -->
+        <!-- 🐉 THE DRAGON -->
         <div class="dragon-shadow" id="dragonShadow"></div>
         <div class="dragon" id="dragon">🐲</div>
 
@@ -174,31 +362,29 @@
 
         <!-- 📊 Score Panel -->
         <div class="ui-panel top-left">
-            <div style="font-weight:bold; font-size:1em; margin-bottom:8px;">🐉 <span id="dragonName">My Dragon</span></div>
+            <div style="font-weight:bold; font-size:15px; margin-bottom:4px;">🐉 <span id="dragonName">My Dragon</span></div>
             <div>🪙 Coins: <span id="coinCount">0</span></div>
-            <div style="margin-top:4px;">💎 Gems: <span id="gemCount">0/5</span></div>
-            <div style="margin-top:4px;">⭐ Score: <span id="score">0</span></div>
-            <div class="hint-text">Click or SPACE to jump!</div>
+            <div style="margin-top:2px;">💎 Gems: <span id="gemCount">0/5</span></div>
+            <div style="margin-top:2px;">⭐ Score: <span id="score">0</span></div>
+            <div class="hint-text">Tap or SPACE to jump!</div>
         </div>
 
         <!-- 🎨 Customization Panel -->
         <div class="ui-panel bottom-left">
-            <div style="font-weight:bold; margin-bottom:6px; font-size:0.9em;">🎨 Dragon Color</div>
-            <div style="display:flex; flex-wrap:wrap;">
-                <button class="color-btn selected" data-emoji="🐲" style="background:#4CAF50;"></button>
-                <button class="color-btn" data-emoji="🐉" style="background:#2196F3;"></button>
-                <button class="color-btn" data-emoji="🦕" style="background:#FF9800;"></button>
-                <button class="color-btn" data-emoji="🐲" style="background:#9C27B0;"></button>
-                <button class="color-btn" data-emoji="🦖" style="background:#F44336;"></button>
+            <div class="panel-title" style="font-weight:bold; margin-bottom:4px; font-size:13px;">🎨 Dragon Style</div>
+            <div class="color-row">
+                <button class="color-btn selected" data-emoji="🐲" style="background:#4CAF50;" aria-label="Green Dragon"></button>
+                <button class="color-btn" data-emoji="🐉" style="background:#2196F3;" aria-label="Blue Dragon"></button>
+                <button class="color-btn" data-emoji="🦕" style="background:#FF9800;" aria-label="Orange Dino"></button>
+                <button class="color-btn" data-emoji="🐲" style="background:#9C27B0;" aria-label="Purple Dragon"></button>
+                <button class="color-btn" data-emoji="🦖" style="background:#F44336;" aria-label="Red T-Rex"></button>
             </div>
-            <div style="margin-top:8px;">
-                <button onclick="changeDragonName()" style="padding:4px 8px; font-size:0.8em; background:#FFD700; color:#5D2E0C; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">✏️ Rename</button>
-            </div>
+            <button class="rename-btn" onclick="changeDragonName()">✏️ Rename</button>
         </div>
 
         <!-- 🏆 Leaderboard -->
         <div class="ui-panel top-right">
-            <div style="font-weight:bold; font-size:1em; margin-bottom:6px;">🏆 Leaderboard</div>
+            <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">🏆 Leaderboard</div>
             <div class="leaderboard" id="leaderboard">
                 <div style="text-align:center; opacity:0.7; padding:8px;">Play to see scores!</div>
             </div>
@@ -208,12 +394,13 @@
         <div class="popup" id="saveScorePopup">
             <h2>🎉 Great Job!</h2>
             <p>Your Score: <strong id="finalScore">0</strong></p>
-            <p>Enter your name for the Leaderboard:</p>
+            <p style="margin-top:6px; font-size:14px;">Enter your name for the Leaderboard:</p>
             <input type="text" id="playerNameInput" placeholder="Your Name" maxlength="15">
-            <br>
-            <button onclick="saveScore()">🏆 Save Score</button>
-            <button onclick="closePopup()">Keep Playing</button>
-            <button onclick="location.reload()">🔄 Restart</button>
+            <div class="popup-buttons">
+                <button onclick="saveScore()">🏆 Save Score</button>
+                <button onclick="closePopup()">Keep Playing</button>
+                <button onclick="resetGame()">🔄 Restart</button>
+            </div>
         </div>
     </div>
 
