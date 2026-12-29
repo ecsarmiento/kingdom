@@ -185,24 +185,103 @@ showTooltip(grass, document.getElementById('ttGrass'), 20);
 showTooltip(flag, document.getElementById('ttFlag'), 20);
 clouds.forEach(cloud => showTooltip(cloud, document.getElementById('ttCloud'), 20));
 
-// ========== 📦 TREASURE CHEST GAME ==========
-let treasureFound = 0;
-const chests = [
-    { chest: document.getElementById('chest1'), coins: document.getElementById('coins1') },
-    { chest: document.getElementById('chest2'), coins: document.getElementById('coins2') },
-    { chest: document.getElementById('chest3'), coins: document.getElementById('coins3') },
-    { chest: document.getElementById('chest4'), coins: document.getElementById('coins4') }
-];
+// ========== ⚔️ PROTECT THE KINGDOM GAME ==========
+const startDefendBtn = document.getElementById('startDefendGame');
+let lives = 3;
+let surviveTime = 30;
+let defendRunning = false;
+let defendTimer;
+let enemySpawner;
+let enemies = [];
 
-chests.forEach(item => {
-    item.chest.addEventListener('click', () => {
-        item.chest.style.display = 'none';
-        item.coins.style.display = 'block';
-        treasureFound++;
-        document.getElementById('treasureCount').textContent = treasureFound;
-        
-        if (treasureFound === 4) {
-            alert('🎉 Congratulations! You found ALL the treasure! You are the Royal Treasure Hunter! 👑');
-        }
+function createEnemy() {
+    if (!defendRunning) return;
+    
+    const enemy = document.createElement('div');
+    enemy.style.cssText = `
+        font-size: 40px;
+        position: absolute;
+        top: ${150 + Math.random() * 250}px;
+        left: -50px;
+        cursor: pointer;
+        transition: left 0.05s linear;
+        z-index: 30;
+    `;
+    enemy.textContent = ['👹', '👺', '🦇'][Math.floor(Math.random() * 3)];
+    scene.appendChild(enemy);
+    enemies.push(enemy);
+    
+    // Click to defeat enemy
+    enemy.addEventListener('click', () => {
+        enemy.textContent = '💥';
+        setTimeout(() => {
+            enemy.remove();
+            enemies = enemies.filter(e => e !== enemy);
+        }, 300);
     });
+    
+    // Move enemy toward castle
+    let pos = -50;
+    const moveEnemy = setInterval(() => {
+        if (!defendRunning || !enemy.parentElement) {
+            clearInterval(moveEnemy);
+            return;
+        }
+        pos += 1.5;
+        enemy.style.left = pos + 'px';
+        
+        // Enemy reached castle
+        if (pos > window.innerWidth / 2 - 100) {
+            clearInterval(moveEnemy);
+            enemy.remove();
+            enemies = enemies.filter(e => e !== enemy);
+            lives--;
+            updateLivesDisplay();
+            if (lives <= 0) endDefendGame(false);
+        }
+    }, 50);
+}
+
+function updateLivesDisplay() {
+    document.getElementById('lives').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
+}
+
+function endDefendGame(won) {
+    defendRunning = false;
+    clearInterval(defendTimer);
+    clearInterval(enemySpawner);
+    enemies.forEach(e => e.remove());
+    enemies = [];
+    
+    if (won) {
+        alert('🏰🎉 YOU WON! You protected the kingdom for 30 seconds! You are a true Kingdom Protector! 🎉🏰');
+    } else {
+        alert('💔 The kingdom was breached...\n\nDon\'t give up! Try again!');
+    }
+    
+    startDefendBtn.disabled = false;
+    startDefendBtn.textContent = 'Try Again';
+}
+
+startDefendBtn.addEventListener('click', () => {
+    if (defendRunning) return;
+    
+    defendRunning = true;
+    lives = 3;
+    surviveTime = 30;
+    updateLivesDisplay();
+    document.getElementById('surviveTime').textContent = surviveTime;
+    startDefendBtn.disabled = true;
+    startDefendBtn.textContent = 'Defending...';
+    
+    // Spawn enemies every 2 seconds
+    enemySpawner = setInterval(createEnemy, 2000);
+    createEnemy(); // First enemy right away
+    
+    // Countdown timer
+    defendTimer = setInterval(() => {
+        surviveTime--;
+        document.getElementById('surviveTime').textContent = surviveTime;
+        if (surviveTime <= 0) endDefendGame(true);
+    }, 1000);
 });
