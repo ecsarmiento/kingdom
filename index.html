@@ -3,191 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏰 Letter K Kingdom | EdsCodeHub</title>
-    <link rel="stylesheet" href="style.css">
+    <title>🏰 KINGDOM ADVENTURE</title>
     <style>
-        .banner {
-            background: linear-gradient(180deg, var(--brown), var(--dark-brown));
-            color: var(--white);
-            text-align: center;
-            padding: 50px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        .banner h1 {
-            color: var(--yellow);
-            font-size: clamp(2.5rem, 6vw, 3.5rem);
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
-            position: relative;
-            z-index: 2;
-        }
-        .banner p {
-            font-size: 1.1rem;
-            margin: 10px 0 30px;
-            position: relative;
-            z-index: 2;
-        }
-        .enter-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--yellow), var(--gold));
-            color: var(--dark-brown);
-            font-size: 1.3rem;
-            font-weight: bold;
-            padding: 15px 50px;
-            border-radius: 50px;
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
-        }
-        .enter-btn:hover {
-            transform: translateY(-4px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
-        }
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 25px;
-        }
-        h2 {
-            color: var(--brown);
-            border-left: 5px solid var(--yellow);
-            padding-left: 15px;
-            margin: 40px 0 20px;
-        }
-        .color-swatch {
-            display: inline-block;
-            width: 60px;
-            height: 60px;
-            margin: 8px;
-            border: 3px solid var(--dark-brown);
-            border-radius: 10px;
-            box-shadow: 3px 3px 8px var(--shadow);
-        }
-        .card {
-            padding: 25px;
-            border-radius: 15px;
-            margin: 25px 0;
-            box-shadow: 0 4px 15px var(--shadow);
-            transition: transform 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-3px);
-        }
-        .safety { background: #fff9e6; border: 3px solid var(--yellow); }
-        .play { background: #e6f7ff; border: 3px solid #40a9ff; }
-        .learn { background: #f0fff4; border: 3px solid #52c41a; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 25px 0;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px var(--shadow);
-        }
-        th, td {
-            padding: 15px 20px;
-            text-align: left;
-        }
-        th {
-            background: linear-gradient(90deg, var(--brown), var(--dark-brown));
-            color: var(--white);
-        }
-        tr:nth-child(even) { background: var(--soft-yellow); }
-        tr:nth-child(odd) { background: var(--white); }
-        ul { padding-left: 25px; }
-        li { margin: 10px 0; }
-        .emoji-tag { font-size: 1.3em; margin-right: 8px; }
+        * { margin: 0; padding: 0; font-family: 'Comic Sans MS', cursive, sans-serif; box-sizing: border-box; }
+        body { background: linear-gradient(180deg, #87CEEB, #90EE90); min-height: 100vh; text-align: center; padding: 40px 20px; }
+        h1 { font-size: 3.5rem; color: #8B4513; text-shadow: 3px 3px 0 #FFD700; margin-bottom: 10px; }
+        h2 { color: #5D2E0C; margin-bottom: 30px; }
+        .enter-btn { display: inline-block; padding: 20px 60px; font-size: 1.8rem; background: linear-gradient(180deg, #FFD700, #F0C808); color: #5D2E0C; border: 5px solid #8B4513; border-radius: 15px; text-decoration: none; font-weight: bold; box-shadow: 0 6px 0 #8B4513; transition: all 0.1s; }
+        .enter-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #8B4513; }
+        .enter-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #8B4513; }
+        .container { max-width: 800px; margin: 40px auto; background: white; border-radius: 20px; padding: 30px; border: 4px solid #8B4513; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .features { text-align: left; margin-top: 20px; }
+        .features li { padding: 10px 0; font-size: 1.2rem; list-style: none; }
+        .features span { font-size: 1.5rem; margin-right: 10px; }
     </style>
 </head>
 <body>
-    <div class="banner">
-        <h1>🏰 LETTER K KINGDOM</h1>
-        <p>Where brown stone castles, golden glowing K, and soft white clouds come to life!</p>
-        <a href="kingdom.html" class="enter-btn">🎮 ENTER THE KINGDOM</a>
-    </div>
-
+    <h1>🏰 KINGDOM ADVENTURE 🏰</h1>
+    <h2>Where Heroes Are Made!</h2>
+    <a href="kingdom.html" class="enter-btn">🎮 PLAY NOW!</a>
+    
     <div class="container">
-        <h2>🎨 Official Colour Theme</h2>
-        <p>Our kingdom is built with three beautiful colours:</p>
-        <div>
-            <span class="color-swatch" style="background:#FFFFFF;"></span>
-            <strong>White</strong> — Clouds, windows, flowers, stars<br>
-            <span class="color-swatch" style="background:#FFD700;"></span>
-            <strong>Yellow/Gold</strong> — Glowing Letter K, sun, flags, treasure<br>
-            <span class="color-swatch" style="background:#8B4513;"></span>
-            <strong>Brown</strong> — Castle stone, trees, earth, horse
-        </div>
-
-        <div class="card safety">
-            <h2>🔒 Safety & Security Rules</h2>
-            <ul>
-                <li><span class="emoji-tag">🛡️</span>Never share your real name, school, address, or password in your code</li>
-                <li><span class="emoji-tag">💡</span>Only save your creative ideas, drawings, and animations</li>
-                <li><span class="emoji-tag">⚠️</span>Do not open files from people you don't know</li>
-                <li><span class="emoji-tag">👨‍🏫</span>Ask a grown-up or teacher if something looks confusing</li>
-                <li><span class="emoji-tag">🤝</span>Get inspiration from others — but always make YOUR own unique kingdom!</li>
-            </ul>
-        </div>
-
-        <div class="card play">
-            <h2>🎮 How to Play & Interact</h2>
-            <p><strong>🖱️ Mouse Clicks:</strong></p>
-            <ul>
-                <li>🛡️ Click the knight → He waves hello!</li>
-                <li>🌞🌙 Click sun or moon → Switch day and night!</li>
-                <li>🌿 Click the green grass → Grow beautiful flowers!</li>
-                <li>🚩 Click the flag → Change its colour!</li>
-                <li>📦 Click treasure chests → Collect gold coins!</li>
-            </ul>
-            <p><strong>⌨️ Keyboard Keys:</strong></p>
-            <ul>
-                <li><strong>K</strong> → The giant golden K sparkles!</li>
-                <li><strong>Spacebar</strong> → The horse gallops across the land!</li>
-                <li><strong>E</strong> → The eagle flies faster through the sky!</li>
-            </ul>
-            <p><strong>🌬️ Automatic:</strong> The castle flag waves gently in the wind — all by itself!</p>
-        </div>
-
-        <div class="card learn">
-            <h2>📚 What You'll Learn</h2>
-            <p><strong>💻 Coding Skills:</strong> Mouse & keyboard events, animations, loops, creating elements, variables, scoring systems</p>
-            <p><strong>💛 Values:</strong> Creativity, patience, problem-solving, online safety, respect</p>
-        </div>
-
-        <h2>🏆 Kingdom Ranks & Achievements</h2>
-        <table>
-            <tr>
-                <th>Rank</th>
-                <th>Title</th>
-                <th>Points Needed</th>
-                <th>What You Unlock</th>
-            </tr>
-            <tr>
-                <td>🥉 Bronze Squire</td>
-                <td>New Explorer</td>
-                <td>0–2</td>
-                <td>Wave with the knight • Make the K sparkle</td>
-            </tr>
-            <tr>
-                <td>🥈 Silver Guard</td>
-                <td>Royal Helper</td>
-                <td>3–4</td>
-                <td>Day & Night magic • Custom flag colours</td>
-            </tr>
-            <tr>
-                <td>🥇 Gold Knight</td>
-                <td>Kingdom Protector</td>
-                <td>5–6</td>
-                <td>Galloping horse • Grow a flower garden</td>
-            </tr>
-            <tr>
-                <td>👑 Royal King/Queen</td>
-                <td>Master Builder</td>
-                <td>7+</td>
-                <td>Speedy eagle • Treasure hunter • All achievements!</td>
-            </tr>
-        </table>
+        <h3 style="font-size: 1.8rem; color: #8B4513; margin-bottom: 20px;">🎯 What To Do</h3>
+        <ul class="features">
+            <li><span>📦</span> <strong>Treasure Hunt:</strong> Find 5 hidden chests!</li>
+            <li><span>⚔️</span> <strong>Defend:</strong> Click enemies before they reach your castle!</li>
+            <li><span>🌙</span> <strong>Day & Night:</strong> Watch the kingdom change!</li>
+            <li><span>🏆</span> <strong>Become King/Queen:</strong> Earn all badges!</li>
+        </ul>
+        <h3 style="font-size: 1.5rem; color: #5D2E0C; margin: 25px 0 10px;">🖱️ How to Play</h3>
+        <p style="font-size: 1.1rem;">Just use your <strong>MOUSE</strong> — Click everything you see! That's it! 😊</p>
     </div>
 </body>
 </html>
