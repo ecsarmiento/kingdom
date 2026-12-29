@@ -290,6 +290,21 @@
 </head>
 <body>
     <div id="scene">
+        <!-- 📦 Treasure Chest Game -->
+        <div class="treasure-chest" id="chest1" style="bottom:130px; left:25%; font-size:50px; cursor:pointer;">📦</div>
+        <div class="coins" id="coins1" style="bottom:140px; left:26%; font-size:30px; display:none;">💰✨</div>
+        <div class="treasure-chest" id="chest2" style="bottom:130px; left:35%; font-size:50px; cursor:pointer;">📦</div>
+        <div class="coins" id="coins2" style="bottom:140px; left:36%; font-size:30px; display:none;">💰✨</div>
+        <div class="treasure-chest" id="chest3" style="bottom:130px; right:25%; font-size:50px; cursor:pointer;">📦</div>
+        <div class="coins" id="coins3" style="bottom:140px; right:26%; font-size:30px; display:none;">💰✨</div>
+        <div class="treasure-chest" id="chest4" style="bottom:130px; right:35%; font-size:50px; cursor:pointer;">📦</div>
+        <div class="coins" id="coins4" style="bottom:140px; right:36%; font-size:30px; display:none;">💰✨</div>
+
+        <!-- Score Display -->
+        <div style="position:absolute; top:80px; left:15px; background:rgba(139,69,19,0.9); color:white; padding:10px 15px; border-radius:8px; border:2px solid #FFD700; font-size:16px; z-index:50;">
+            💰 Treasure Found: <span id="treasureCount">0</span>/4
+        </div>
+
         <!-- 📊 Score & Rank Panel -->
         <div class="score-panel">
             <div class="points">⭐ Kingdom Points: <span id="score">0</span>/7</div>
