@@ -4,158 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🅺 Letter K Kingdom | EdsCodeHub</title>
-    <style>
-        /* ========== COLOUR VARIABLES ========== */
-        :root {
-            --white: #FFFFFF;
-            --yellow: #FFD700;
-            --brown: #8B4513;
-            --light-brown: #D2B48C;
-            --dark-brown: #5D2E0C;
-            --soft-yellow: #FFF8CC;
-        }
-
-        /* ========== GLOBAL BODY ========== */
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Arial', sans-serif;
-            background-color: var(--white);
-            color: var(--dark-brown);
-            line-height: 1.7;
-        }
-
-        /* ========== BANNER ========== */
-        .banner {
-            background: linear-gradient(180deg, var(--brown), var(--dark-brown));
-            color: var(--white);
-            text-align: center;
-            padding: 35px 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .banner h1 {
-            color: var(--yellow);
-            font-size: 42px;
-            margin: 0;
-            text-shadow: 2px 2px 4px #000;
-        }
-
-        .banner p {
-            font-size: 18px;
-            margin-top: 10px;
-        }
-
-        .enter-btn {
-            display: inline-block;
-            background: var(--yellow);
-            color: var(--dark-brown);
-            font-size: 20px;
-            font-weight: bold;
-            padding: 15px 40px;
-            margin-top: 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            transition: transform 0.2s ease;
-        }
-
-        .enter-btn:hover {
-            transform: scale(1.05);
-        }
-
-        /* ========== MAIN CONTAINER ========== */
-        .container {
-            max-width: 1050px;
-            margin: 35px auto;
-            padding: 0 25px;
-        }
-
-        .container h2 {
-            color: var(--brown);
-            border-left: 6px solid var(--yellow);
-            padding-left: 15px;
-            margin-top: 40px;
-        }
-
-        /* ========== COLOUR PALETTE BOXES ========== */
-        .colour-box {
-            display: inline-block;
-            width: 55px;
-            height: 55px;
-            margin: 8px;
-            border: 3px solid var(--dark-brown);
-            border-radius: 10px;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .white { background: var(--white); }
-        .yellow { background: var(--yellow); }
-        .brown { background: var(--brown); }
-
-        /* ========== INFO CARDS ========== */
-        .safety, .play, .learning {
-            padding: 22px;
-            border-radius: 14px;
-            margin: 25px 0;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-        }
-
-        .safety {
-            background-color: #fff3cd;
-            border: 3px solid var(--yellow);
-        }
-
-        .play {
-            background-color: #e6f7ff;
-            border: 3px solid #40a9ff;
-        }
-
-        .learning {
-            background-color: #e6ffe6;
-            border: 3px solid #52c41a;
-        }
-
-        /* ========== TABLE / RANKING ========== */
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 25px 0;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-            border-radius: 14px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 16px;
-            text-align: left;
-        }
-
-        th {
-            background: linear-gradient(90deg, var(--brown), var(--dark-brown));
-            color: var(--white);
-        }
-
-        tr:nth-child(even) {
-            background-color: var(--soft-yellow);
-        }
-
-        tr:nth-child(odd) {
-            background-color: var(--white);
-        }
-
-        /* ========== LISTS ========== */
-        ul {
-            padding-left: 25px;
-        }
-
-        li {
-            margin: 10px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="banner">
@@ -167,9 +16,18 @@
     <div class="container">
         <h2>🎨 Official Colour Theme</h2>
         <div>
-            <span class="colour-box white"></span> White — Clouds, windows, petals<br>
-            <span class="colour-box yellow"></span> Yellow — Glowing K, sun, sparkles, flags<br>
-            <span class="colour-box brown"></span> Brown — Castle stone, trees, horse, soil
+            <div class="colour-item">
+                <span class="colour-box white"></span>
+                <span><strong>White</strong> — Clouds, windows, petals</span>
+            </div>
+            <div class="colour-item">
+                <span class="colour-box yellow"></span>
+                <span><strong>Yellow</strong> — Glowing K, sun, sparkles, flags</span>
+            </div>
+            <div class="colour-item">
+                <span class="colour-box brown"></span>
+                <span><strong>Brown</strong> — Castle stone, trees, horse, soil</span>
+            </div>
         </div>
 
         <div class="safety">
@@ -225,38 +83,40 @@
         </div>
 
         <h2>🏆 Kingdom Ranking System</h2>
-        <table>
-            <tr>
-                <th>Rank</th>
-                <th>Title</th>
-                <th>Points</th>
-                <th>Unlocked Features</th>
-            </tr>
-            <tr>
-                <td>🥉 Bronze Squire</td>
-                <td>New Explorer</td>
-                <td>0 – 2</td>
-                <td>Knight waves & Letter K sparkles</td>
-            </tr>
-            <tr>
-                <td>🥈 Silver Guard</td>
-                <td>Royal Helper</td>
-                <td>3 – 4</td>
-                <td>All Bronze + Day & Night + Waving flag</td>
-            </tr>
-            <tr>
-                <td>🥇 Gold Knight</td>
-                <td>Kingdom Protector</td>
-                <td>5 – 6</td>
-                <td>All Silver + Galloping horse + Flower garden</td>
-            </tr>
-            <tr>
-                <td>👑 Royal King / Queen</td>
-                <td>Master Builder</td>
-                <td>7</td>
-                <td>EVERYTHING fully unlocked including the fast flying eagle!</td>
-            </tr>
-        </table>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Title</th>
+                    <th>Points</th>
+                    <th>Unlocked Features</th>
+                </tr>
+                <tr>
+                    <td>🥉 Bronze Squire</td>
+                    <td>New Explorer</td>
+                    <td>0 – 2</td>
+                    <td>Knight waves & Letter K sparkles</td>
+                </tr>
+                <tr>
+                    <td>🥈 Silver Guard</td>
+                    <td>Royal Helper</td>
+                    <td>3 – 4</td>
+                    <td>All Bronze + Day & Night + Waving flag</td>
+                </tr>
+                <tr>
+                    <td>🥇 Gold Knight</td>
+                    <td>Kingdom Protector</td>
+                    <td>5 – 6</td>
+                    <td>All Silver + Galloping horse + Flower garden</td>
+                </tr>
+                <tr>
+                    <td>👑 Royal King / Queen</td>
+                    <td>Master Builder</td>
+                    <td>7</td>
+                    <td>EVERYTHING fully unlocked including the fast flying eagle!</td>
+                </tr>
+            </table>
+        </div>
 
         <h3>⭐ Point Values</h3>
         <ul>
@@ -268,6 +128,10 @@
             <li>Growing flower garden = 1 point</li>
             <li>Speedy flying eagle (E key) = 1 point</li>
         </ul>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="kingdom.html" class="enter-btn">🎮 ENTER THE KINGDOM</a>
+        </div>
     </div>
 </body>
 </html>
