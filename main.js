@@ -2,7 +2,16 @@
 // 🏰 KINGDOM ADVENTURE — MAIN GAME SCRIPT
 // ==========================================
 
-// ========== GAME STATE ==========
+// ========== PLAYER NICKNAME ==========
+let playerName = localStorage.getItem('kingdomPlayerName') || '';
+
+// Ask for nickname when game loads
+if (!playerName) {
+    playerName = prompt("👋 Welcome to the Kingdom!\n\nWhat's your name, Hero?") || 'Hero';
+    localStorage.setItem('kingdomPlayerName', playerName);
+}
+document.title = `🏰 ${playerName}'s Kingdom Adventure`;
+
 const game = document.getElementById('game');
 const sun = document.getElementById('sun');
 const moon = document.getElementById('moon');
@@ -184,4 +193,50 @@ document.getElementById('castleDoor').addEventListener('click', () => {
 });
 
 console.log('🏰 KINGDOM ADVENTURE Loaded! Click everything to play! 🎮');
+// ========== 📛 PLAYER NICKNAME SYSTEM ==========
+let playerName = localStorage.getItem('kingdomPlayerName') || '';
+
+// Ask for nickname when game loads
+if (!playerName) {
+    playerName = prompt("👋 Welcome to the Kingdom!\n\nWhat's your name, Hero?") || 'Hero';
+    localStorage.setItem('kingdomPlayerName', playerName);
+}
+document.title = `🏰 ${playerName}'s Kingdom Adventure`;
+
+// Update victory message with player name
+function updateVictoryMessage() {
+    const popup = document.getElementById('victoryPopup');
+    if (popup) {
+        popup.innerHTML = `
+            <h2>🎉 👑 ${playerName.toUpperCase()} — YOU ARE THE KING/QUEEN! 👑 🎉</h2>
+            <p>You've earned ALL the badges!<br>The Kingdom is yours, ${playerName}!</p>
+            <button onclick="changeName()">Change Name</button>
+            <button onclick="location.reload()" style="margin-left:10px;">Play Again!</button>
+        `;
+    }
+}
+
+// Call this when player earns all badges
+// find this line in your existing code:
+// setTimeout(() => { victoryPopup.style.display = 'block'; }, 800);
+// and UPDATE it to:
+// setTimeout(() => { updateVictoryMessage(); victoryPopup.style.display = 'block'; }, 800);
+
+// ========== CHANGE NICKNAME ==========
+function changeName() {
+    const newName = prompt("What should we call you?", playerName);
+    if (newName && newName.trim() !== '') {
+        playerName = newName.trim();
+        localStorage.setItem('kingdomPlayerName', playerName);
+        document.title = `🏰 ${playerName}'s Kingdom Adventure`;
+        alert(`Welcome back, ${playerName}! 😊`);
+    }
+}
+
+// Press N key anytime to change nickname
+document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'n') {
+        changeName();
+    }
+});
 
