@@ -184,3 +184,25 @@ showTooltip(sun, document.getElementById('ttSun'), 20);
 showTooltip(grass, document.getElementById('ttGrass'), 20);
 showTooltip(flag, document.getElementById('ttFlag'), 20);
 clouds.forEach(cloud => showTooltip(cloud, document.getElementById('ttCloud'), 20));
+
+// ========== 📦 TREASURE CHEST GAME ==========
+let treasureFound = 0;
+const chests = [
+    { chest: document.getElementById('chest1'), coins: document.getElementById('coins1') },
+    { chest: document.getElementById('chest2'), coins: document.getElementById('coins2') },
+    { chest: document.getElementById('chest3'), coins: document.getElementById('coins3') },
+    { chest: document.getElementById('chest4'), coins: document.getElementById('coins4') }
+];
+
+chests.forEach(item => {
+    item.chest.addEventListener('click', () => {
+        item.chest.style.display = 'none';
+        item.coins.style.display = 'block';
+        treasureFound++;
+        document.getElementById('treasureCount').textContent = treasureFound;
+        
+        if (treasureFound === 4) {
+            alert('🎉 Congratulations! You found ALL the treasure! You are the Royal Treasure Hunter! 👑');
+        }
+    });
+});
